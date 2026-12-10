@@ -1,5 +1,5 @@
 {
   "framework": null,
-  "buildCommand": "mkdir -p dist && cp index.html dist/ && unzip -o BIBO-V21-yayin.zip 'assets/*.webp' -d dist && cp assets/*.png dist/assets/ && cp regale-360.png aurea-360.png dist/",
+  "buildCommand": "mkdir -p dist && cp index.html dist/ && unzip -o BIBO-V21-yayin.zip 'assets/*.webp' -d dist && cp assets/*.png dist/assets/ && cp regale-360.png aurea-360.png dist/ && cp assets/bibo-logo.webp dist/assets/",
   "outputDirectory": "dist"
 }
