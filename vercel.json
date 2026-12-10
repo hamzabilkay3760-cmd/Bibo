@@ -1,1 +1,5 @@
-{"framework":null}
+{
+  "framework": null,
+  "buildCommand": "mkdir -p dist && cp index.html dist/ && unzip -o BIBO-V21-yayin.zip 'assets/*.webp' -d dist && cp assets/*.png dist/assets/",
+  "outputDirectory": "dist"
+}
