@@ -476,7 +476,8 @@ window.biboCloseQuiz=()=>{document.getElementById('biboQuiz').classList.remove('
 function renderQuiz(){const body=document.getElementById('biboQuizBody'),bar=document.getElementById('biboQuizProgress');if(quizStep>=quizData.length){renderResult();return}const d=quizData[quizStep];bar.style.width=((quizStep+1)/quizData.length*100)+'%';body.innerHTML='<div class="bibo-quiz-step"><small>SORU '+String(quizStep+1).padStart(2,'0')+' / 04</small><h3>'+d.q+'</h3><div class="bibo-quiz-options">'+d.opts.map(o=>'<button type="button" data-value="'+o[1]+'"><span>'+o[0]+'</span><span>→</span></button>').join('')+'</div></div>';body.querySelectorAll('[data-value]').forEach(b=>b.onclick=()=>{quizAnswers[d.key]=b.dataset.value;quizStep++;renderQuiz()})}
 function resultIndex(){const women=quizAnswers.collection==='Kadın';let score=0;if(['guclu','belirgin','aksam'].includes(quizAnswers.character)||quizAnswers.presence==='belirgin'||quizAnswers.moment==='aksam')score=1;if(['romantik','canli','ozel'].includes(quizAnswers.character)||quizAnswers.presence==='canli'||quizAnswers.moment==='ozel')score=2;return women?3+score:score}
 function renderResult(){const i=resultIndex(),p=products[i],body=document.getElementById('biboQuizBody'),bar=document.getElementById('biboQuizProgress');bar.style.width='100%';body.innerHTML='<div class="bibo-quiz-result"><span class="bibo-result-kicker">SANA YAKIN BİBO</span><img src="'+p.img+'" alt="'+p.name+'"><h3>'+p.name+'</h3><p>Seçimlerine göre koleksiyonda sana en yakın eşleşme bu ürün. Koku notaları kesinleştiğinde test sonuçları gerçek ürün profilleriyle güncellenecek.</p><div class="bibo-quiz-result-actions"><button class="bibo-result-primary" type="button" onclick="biboCloseQuiz();biboShowProducts();setTimeout(()=>{location.hash=\'#urun'+i+'\'},250)">Ürünü incele →</button><button class="bibo-result-secondary" type="button" onclick="biboOpenQuiz()">Testi yeniden yap</button></div></div>'}
-window.addEventListener('hashchange',syncView);syncView();
+window.addEventListener('hashchange',syncView);
+if(!/^#urun\d+$/.test(location.hash)){history.replaceState(null,'',location.pathname+location.search);document.body.classList.add('bibo-home-view');document.body.classList.remove('bibo-products-view');}else{syncView();}
 const oldUpdate=window.update;const counts=()=>{const n=Object.values(basket).reduce((a,b)=>a+b,0),w=document.getElementById('welcomeCount');if(w)w.textContent=n};counts();window.addEventListener('storage',counts);
 const mo=new MutationObserver(counts),c=document.getElementById('count');if(c)mo.observe(c,{childList:true,characterData:true,subtree:true});
 })();
@@ -721,4 +722,9 @@ body.bibo-home-view{overflow:hidden!important}
   .bibo-home-service{justify-content:flex-start;gap:10px 14px;padding:20px}
   .bibo-welcome-footer{height:48px!important;padding:0 20px!important}
 }
+</style><style>/* BIBO ENTRY SCREEN RESTORE V34 */
+.bibo-welcome-body{position:relative;z-index:3}
+.bibo-home-editorial{position:relative;z-index:2}
+body.bibo-home-view .bibo-welcome{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+body.bibo-products-view .bibo-welcome{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 </style></html>
