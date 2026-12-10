@@ -92,12 +92,12 @@ dialog[open]{position:fixed;inset:0;z-index:100;margin:auto;box-shadow:0 0 0 100
 
 .bibo-guide{margin:28px 0 22px;text-align:left;width:100%;color:inherit}.bibo-guide .guide-label{font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px;color:var(--accent,#635039)}.bibo-guide .guide-section{border-top:1px solid rgba(65,48,35,.18);padding:15px 0;margin:0}.bibo-guide .guide-section h3{font-family:inherit;font-size:16px;font-weight:700;line-height:1.35;margin:0 0 7px;color:inherit}.bibo-guide .guide-section p{font-family:inherit;font-size:14px;font-weight:400;line-height:1.65;margin:0;color:inherit;text-align:left;letter-spacing:normal}.bibo-guide .guide-section:last-child{border-bottom:1px solid rgba(65,48,35,.18)}
 .bibo-guide .sample-label{display:block;font-size:11px;letter-spacing:.06em;line-height:1.5;color:var(--accent,#635039);margin:0 0 10px}.bibo-guide .notes-title{margin-top:18px!important}.bibo-guide .note-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}.bibo-guide .note-grid>div{border-left:1px solid rgba(65,48,35,.22);padding-left:9px}.bibo-guide .note-grid small{font-size:11px;font-weight:600}.bibo-guide .note-grid p{font-size:13px}.bibo-guide p.sample-label{font-size:11px;margin-top:12px}
-.collection-heading{font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,4vw,36px);margin:36px 0 18px;scroll-margin-top:100px}.collection-jump{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0}.collection-jump a{border:1px solid #b9a78b;padding:12px 20px;text-decoration:none;color:inherit;border-radius:3px}.static-detail .spin-stage{touch-action:none!important;-webkit-touch-callout:none}.static-detail .spin-stage img{pointer-events:none;transform:perspective(900px) rotateY(0deg)!important}.static-detail .spin-stage.dragging img{transition:none!important}</style><header class="bibo-site-header"><button class="bibo-menu-trigger" type="button" aria-label="Menüyü aç" onclick="biboMenuOpen()"><span></span><span></span><span></span></button><a class="logo" href="#" onclick="event.preventDefault();biboShowHome()">BİBO</a><nav><a href="#products" onclick="event.preventDefault();biboShowProducts()">Ürünler</a><a href="#quiz" onclick="event.preventDefault();biboOpenQuiz()">Koku Testi</a><a href="#story" onclick="biboShowProducts()">BİBO</a></nav><button class="plain bibo-cart-trigger" onclick="cartOpen()">Sepet (<span id="count">0</span>)</button></header><section class="bibo-welcome" id="biboWelcome" aria-label="BİBO karşılama ekranı">
+.collection-heading{font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,4vw,36px);margin:36px 0 18px;scroll-margin-top:100px}.collection-jump{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0}.collection-jump a{border:1px solid #b9a78b;padding:12px 20px;text-decoration:none;color:inherit;border-radius:3px}.static-detail .spin-stage{touch-action:none!important;-webkit-touch-callout:none}.static-detail .spin-stage img{pointer-events:none;transform:perspective(900px) rotateY(0deg)!important}.static-detail .spin-stage.dragging img{transition:none!important}</style><header class="bibo-site-header"><button class="bibo-menu-trigger" type="button" aria-label="Menüyü aç" onclick="biboMenuOpen()"><span></span><span></span><span></span></button><a class="logo bibo-brand-logo" href="#" onclick="event.preventDefault();biboShowHome()" aria-label="BİBO ana sayfa"><img src="assets/bibo-logo.webp" alt="BİBO"></a><nav><a href="#products" onclick="event.preventDefault();biboShowProducts()">Ürünler</a><a href="#quiz" onclick="event.preventDefault();biboOpenQuiz()">Koku Testi</a><a href="#story" onclick="biboShowProducts()">BİBO</a></nav><button class="plain bibo-cart-trigger" onclick="cartOpen()">Sepet (<span id="count">0</span>)</button></header><section class="bibo-welcome" id="biboWelcome" aria-label="BİBO karşılama ekranı">
   <div class="bibo-welcome-glow bibo-welcome-glow-a"></div>
   <div class="bibo-welcome-glow bibo-welcome-glow-b"></div>
   <div class="bibo-welcome-top">
     <button class="bibo-welcome-menu" type="button" aria-label="Menüyü aç" onclick="biboMenuOpen()"><span></span><span></span><span></span></button>
-    <div class="bibo-welcome-wordmark">BİBO</div>
+    <div class="bibo-welcome-wordmark"><img src="assets/bibo-logo.webp" alt="BİBO"></div>
     <div class="bibo-welcome-top-actions"><button class="bibo-welcome-products" type="button" onclick="biboShowProducts()">Ürünler</button><button class="bibo-welcome-cart" type="button" onclick="cartOpen()">Sepet <span class="bibo-welcome-count" id="welcomeCount">0</span></button></div>
   </div>
   <div class="bibo-welcome-body">
@@ -122,7 +122,7 @@ dialog[open]{position:fixed;inset:0;z-index:100;margin:auto;box-shadow:0 0 0 100
   <div class="bibo-welcome-footer"><span>İSTANBUL · TÜRKİYE</span><span>01 — 06</span></div>
 </section>
 <div class="bibo-menu-panel" id="biboMenuPanel" aria-hidden="true">
-  <div class="bibo-menu-head"><span>BİBO</span><button type="button" onclick="biboMenuClose()" aria-label="Menüyü kapat">×</button></div>
+  <div class="bibo-menu-head"><span class="bibo-menu-logo"><img src="assets/bibo-logo.webp" alt="BİBO"></span><button type="button" onclick="biboMenuClose()" aria-label="Menüyü kapat">×</button></div>
   <div class="bibo-menu-links">
     <button type="button" onclick="biboShowHome();biboMenuClose()"><small>01</small><span>Ana Sayfa</span></button>
     <button type="button" onclick="biboShowProducts();biboMenuClose()"><small>02</small><span>Ürünler</span></button>
@@ -185,7 +185,7 @@ html{scroll-behavior:smooth}
 @media(hover:hover){.card:hover{transform:translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bibo-page-transition,.bibo-page-transition *,.bibo-detail-veil,.bibo-reveal,.hero-slide .copy>*,.hero-slide .visual img,.static-detail .product-art,.static-detail .product-info>*,.static-detail .bibo-motif,.static-detail .product-wash,.card{transition:none!important;animation:none!important}.bibo-reveal{opacity:1;transform:none}.static-detail.bibo-detail-prep .product-art,.static-detail.bibo-detail-prep .product-info>*,.static-detail.bibo-detail-prep .bibo-motif,.static-detail.bibo-detail-prep .product-wash{opacity:1;transform:none}}
 </style>
-<div class="bibo-page-transition" id="biboPageTransition" aria-hidden="true"><div class="bibo-page-transition__inner"><div class="bibo-page-transition__brand">BİBO</div><div class="bibo-page-transition__line"></div><div class="bibo-page-transition__sub">PARFÜM EVİ</div></div><div class="bibo-page-transition__count" id="biboTransitionCount">000</div></div>
+<div class="bibo-page-transition" id="biboPageTransition" aria-hidden="true"><div class="bibo-page-transition__inner"><div class="bibo-page-transition__brand"><img src="assets/bibo-logo.webp" alt="BİBO"></div><div class="bibo-page-transition__line"></div><div class="bibo-page-transition__sub">PARFÜM EVİ</div></div><div class="bibo-page-transition__count" id="biboTransitionCount">000</div></div>
 <div class="bibo-detail-veil" id="biboDetailVeil" aria-hidden="true"></div>
 <script id="bibo-original-motion-script-v26">
 (()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,overlay=document.getElementById('biboPageTransition'),counter=document.getElementById('biboTransitionCount'),veil=document.getElementById('biboDetailVeil');let introBusy=false,detailBusy=false;
@@ -425,4 +425,25 @@ window.addEventListener('hashchange',syncView);syncView();
 const oldUpdate=window.update;const counts=()=>{const n=Object.values(basket).reduce((a,b)=>a+b,0),w=document.getElementById('welcomeCount');if(w)w.textContent=n};counts();window.addEventListener('storage',counts);
 const mo=new MutationObserver(counts),c=document.getElementById('count');if(c)mo.observe(c,{childList:true,characterData:true,subtree:true});
 })();
-</script></html>
+</script><style>/* BIBO OFFICIAL LOGO V31 */
+.bibo-site-header{background:#090806!important;border-bottom-color:rgba(210,174,111,.18)!important;color:#eee5d8}
+.bibo-site-header nav a,.bibo-site-header .plain,.bibo-site-header .bibo-menu-trigger{color:#eee5d8!important}
+.bibo-brand-logo{display:flex!important;align-items:center;justify-content:center;width:58px;height:48px;text-decoration:none!important}
+.bibo-brand-logo img{display:block;width:48px;height:48px;object-fit:contain;mix-blend-mode:screen}
+.bibo-welcome-wordmark{display:flex;align-items:center;justify-content:center;width:72px;height:58px}
+.bibo-welcome-wordmark img{display:block;width:66px;height:66px;object-fit:contain;mix-blend-mode:screen}
+.bibo-menu-logo{display:block;width:86px;height:68px}
+.bibo-menu-logo img{width:72px;height:72px;object-fit:contain;mix-blend-mode:screen}
+.bibo-page-transition__brand{display:flex;align-items:center;justify-content:center;transform:translateY(10px)}
+.bibo-page-transition__brand img{width:118px;height:118px;object-fit:contain;mix-blend-mode:screen}
+.bibo-page-transition.is-active .bibo-page-transition__brand{transform:none}
+@media(max-width:650px){
+  .bibo-brand-logo{width:50px;height:44px}
+  .bibo-brand-logo img{width:42px;height:42px}
+  .bibo-welcome-wordmark{width:58px;height:50px}
+  .bibo-welcome-wordmark img{width:56px;height:56px}
+  .bibo-menu-logo{width:72px;height:58px}
+  .bibo-menu-logo img{width:62px;height:62px}
+  .bibo-page-transition__brand img{width:104px;height:104px}
+}
+</style></html>
