@@ -98,7 +98,7 @@ dialog[open]{position:fixed;inset:0;z-index:100;margin:auto;box-shadow:0 0 0 100
 @media(prefers-reduced-motion:reduce){#biboPageTransition{display:none!important}}
 </style><div class="bibo-page-transition is-active" id="biboPageTransition" aria-hidden="true">
   <div class="bibo-page-transition__inner">
-    <div class="bibo-page-transition__brand"><span class="bibo-loader-wordmark">BİBO</span></div>
+    <div class="bibo-page-transition__brand bibo-loader-emblem"><img src="assets/bibo-logo.webp" alt="BİBO Parfüm" fetchpriority="high" width="240" height="240"></div>
     <div class="bibo-loader-sub">PARFÜM</div>
     <div class="bibo-loader-rail"><span></span></div>
     <span class="bibo-loader-label">Yükleniyor</span>
@@ -848,4 +848,14 @@ body.bibo-home-view .bibo-welcome .bibo-welcome-footer{color:var(--bibo-home-mut
 :is(#hero0,#hero1,#hero2) .visual img{scale:1.10;transform-origin:center 53%;filter:drop-shadow(0 9px 13px rgba(47,36,20,.12))!important}
 #erkek+.grid .card img{scale:1.13;transform-origin:center 54%;filter:drop-shadow(0 6px 8px rgba(47,36,20,.1))!important;margin-bottom:9px!important}
 @media(max-width:650px){.bibo-cover-products .bibo-cover-bottle[alt^="BİBO REGALE"]{scale:1.10}:is(#hero0,#hero1,#hero2) .visual img{scale:1.08}#erkek+.grid .card img{scale:1.12}}
+</style><style id="bibo-loader-emblem-v10">
+/* Official BİBO artwork, presented without the rectangular photo background. */
+#biboPageTransition .bibo-loader-emblem{position:relative;display:grid;place-items:center;width:clamp(185px,55vw,240px);height:clamp(185px,55vw,240px);isolation:isolate}
+#biboPageTransition .bibo-loader-emblem img{display:block;position:relative;width:100%!important;height:100%!important;object-fit:contain;mix-blend-mode:screen!important;filter:none!important}
+@supports(mask-mode:luminance){
+ #biboPageTransition .bibo-loader-emblem img{opacity:0!important}
+ #biboPageTransition .bibo-loader-emblem:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#b68d50 0%,#f8dfa3 43%,#c89c59 70%,#eed196 100%);mask-image:url("assets/bibo-logo.webp");mask-mode:luminance;mask-size:contain;mask-position:center;mask-repeat:no-repeat;pointer-events:none}
+}
+#biboPageTransition .bibo-loader-sub{margin-top:8px}
+#biboPageTransition .bibo-loader-rail{margin-top:38px}
 </style></html>
