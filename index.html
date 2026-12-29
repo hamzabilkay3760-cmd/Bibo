@@ -836,4 +836,16 @@ body.bibo-home-view .bibo-welcome .bibo-welcome-footer{color:var(--bibo-home-mut
 #collection .card .price{color:#30271e!important}
 .bibo-cover-bottle{filter:drop-shadow(0 14px 20px rgba(32,28,23,.14))!important}
 @media(max-width:650px){.bibo-site-header{min-height:94px!important;grid-template-columns:1fr 108px 1fr!important}.bibo-site-header .bibo-brand-logo{width:108px!important;height:82px!important}.bibo-site-header .bibo-brand-logo img{width:94px!important;height:82px!important}}
+</style><style id="bibo-gold-men-v9">
+/* Gold-tinted version of the original logo silhouette; original art stays unchanged. */
+.bibo-site-header .bibo-brand-logo{position:relative!important;isolation:isolate}
+@supports (mask-mode:luminance){
+  .bibo-site-header .bibo-brand-logo img{opacity:.22!important}
+  .bibo-site-header .bibo-brand-logo:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(135deg,#6d4510 5%,#a77220 42%,#815016 68%,#b28836 95%);mask-image:url("assets/bibo-logo.webp");mask-mode:luminance;mask-size:contain;mask-position:center;mask-repeat:no-repeat}
+}
+/* Give the men's artwork the same perceived visual weight, without stretching. */
+.bibo-cover-products .bibo-cover-bottle[alt^="BİBO REGALE"]{scale:1.11;transform-origin:center 56%}
+:is(#hero0,#hero1,#hero2) .visual img{scale:1.10;transform-origin:center 53%;filter:drop-shadow(0 9px 13px rgba(47,36,20,.12))!important}
+#erkek+.grid .card img{scale:1.13;transform-origin:center 54%;filter:drop-shadow(0 6px 8px rgba(47,36,20,.1))!important;margin-bottom:9px!important}
+@media(max-width:650px){.bibo-cover-products .bibo-cover-bottle[alt^="BİBO REGALE"]{scale:1.10}:is(#hero0,#hero1,#hero2) .visual img{scale:1.08}#erkek+.grid .card img{scale:1.12}}
 </style></html>
