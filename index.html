@@ -769,7 +769,7 @@ track.addEventListener('pointerdown',()=>{dragging=true;clearTimeout(timer)},{pa
 @media(prefers-reduced-motion:reduce){#biboPageTransition{display:none!important}.bibo-loader-rail span,.bibo-veil-wordmark{animation:none!important}}
 </style><style id="bibo-unified-home-v5">
 /* One consistent canvas for the storefront; product detail palettes remain untouched. */
-:root{--bibo-home-bg:#e8dfd2;--bibo-home-ink:#2a231e;--bibo-home-muted:#615347;--bibo-home-gold:#79572f;--bibo-home-rule:rgba(121,87,47,.29)}
+:root{--bibo-home-bg:#b39d86;--bibo-home-ink:#241a13;--bibo-home-muted:#413226;--bibo-home-gold:#57371d;--bibo-home-rule:rgba(74,48,28,.34)}
 html,body,main{background:var(--bibo-home-bg)!important}
 .bibo-site-header,.bibo-welcome,.hero-track,.bibo-slider-controls,#collection,#story{background:var(--bibo-home-bg)!important}
 .bibo-welcome:before,.bibo-welcome-glow{display:none!important}
@@ -816,4 +816,14 @@ main .hero-track .hero-slide .visual img,#collection .card img{background:transp
 .bibo-welcome-orbit:before,.bibo-welcome-orbit:after{border-color:#a4845d!important;background:var(--bibo-home-bg)!important}
 .bibo-cover-bottle{filter:drop-shadow(0 16px 18px rgba(73,49,27,.18))!important}
 body.bibo-home-view .bibo-welcome .bibo-welcome-footer{color:var(--bibo-home-muted)!important}
+</style><style id="bibo-warm-taupe-v7">
+/* Mid-tone warm taupe: common canvas, espresso lettering, legible original mark. */
+.bibo-site-header{min-height:100px!important;grid-template-columns:48px 108px minmax(0,1fr) auto!important}
+.bibo-site-header .bibo-brand-logo{width:108px!important;height:84px!important}
+.bibo-site-header .bibo-brand-logo img{width:94px!important;height:84px!important;filter:grayscale(1) invert(1) contrast(2)!important;mix-blend-mode:multiply!important}
+.bibo-welcome-primary,main .hero-track .hero-slide .primary,#collection .card .primary{color:#fff7eb!important;background:#3b2a20!important;border-color:#3b2a20!important}
+.bibo-welcome-secondary,#collection .card .bibo-buy-now,.bibo-slider-controls button,#collection .collection-jump a{border-color:#75573c!important;color:var(--bibo-home-ink)!important}
+#collection .card .price{color:#3b291a!important}
+.bibo-cover-bottle{filter:drop-shadow(0 18px 22px rgba(53,35,21,.23))!important}
+@media(max-width:650px){.bibo-site-header{min-height:86px!important;grid-template-columns:1fr 98px 1fr!important}.bibo-site-header .bibo-brand-logo{width:98px!important;height:74px!important}.bibo-site-header .bibo-brand-logo img{width:84px!important;height:74px!important}}
 </style></html>
