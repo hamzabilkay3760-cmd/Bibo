@@ -767,4 +767,37 @@ track.addEventListener('pointerdown',()=>{dragging=true;clearTimeout(timer)},{pa
 @keyframes bibo-loading-sweep{0%{left:-52%}100%{left:100%}}
 @keyframes bibo-loader-safety{0%,90%{visibility:visible;opacity:1}100%{visibility:hidden;opacity:0;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#biboPageTransition{display:none!important}.bibo-loader-rail span,.bibo-veil-wordmark{animation:none!important}}
+</style><style id="bibo-unified-home-v5">
+/* One consistent canvas for the storefront; product detail palettes remain untouched. */
+:root{--bibo-home-bg:#090806;--bibo-home-ink:#f3ede4;--bibo-home-muted:#c8b9a5;--bibo-home-gold:#d2ad74;--bibo-home-rule:rgba(210,173,116,.27)}
+html,body,main{background:var(--bibo-home-bg)!important}
+.bibo-site-header,.bibo-welcome,.hero-track,.bibo-slider-controls,#collection,#story{background:var(--bibo-home-bg)!important}
+.bibo-welcome:before,.bibo-welcome-glow{display:none!important}
+.bibo-welcome-footer{background:transparent!important;border-color:var(--bibo-home-rule)!important;color:var(--bibo-home-muted)!important}
+.bibo-site-header .bibo-brand-logo img{filter:none!important}
+#hero0,#hero1,#hero2,#hero3,#hero4,#hero5{background:var(--bibo-home-bg)!important;--tone:var(--bibo-home-bg);color:var(--bibo-home-ink)!important;transition:none!important}
+main .hero-track .hero-slide h1{color:var(--bibo-home-ink)!important}
+main .hero-track .hero-slide p{color:var(--bibo-home-ink)!important}
+main .hero-track .hero-slide .eyebrow,main .hero-track .hero-slide .swipe-hint{color:var(--bibo-home-gold)!important}
+main .hero-track .hero-slide .index{color:var(--bibo-home-muted)!important}
+main .hero-track .hero-slide .progress{background:var(--bibo-home-rule)!important}
+main .hero-track .hero-slide .progress b{background:var(--bibo-home-gold)!important}
+main .hero-track .hero-slide .primary,#collection .card .primary{background:var(--bibo-home-gold)!important;color:#090806!important;border:1px solid var(--bibo-home-gold)!important;font-weight:650}
+main .hero-track .hero-slide .visual img,#collection .card img{background:transparent!important;object-fit:contain!important}
+#collection{color:var(--bibo-home-ink)!important}
+#collection h2,#collection .collection-heading,#collection .card h3{color:var(--bibo-home-ink)!important}
+#collection .eyebrow{color:var(--bibo-home-gold)!important}
+#collection .collection-jump a{background:transparent!important;border:1px solid var(--bibo-home-rule)!important;color:var(--bibo-home-ink)!important}
+#collection .grid{background:transparent!important}
+#collection .card{background:var(--bibo-home-bg)!important;border:1px solid var(--bibo-home-rule)!important;box-shadow:none!important;color:var(--bibo-home-ink)!important}
+#collection .card a,#collection .card .detail-link{color:var(--bibo-home-ink)!important}
+#collection .card .meta{color:var(--bibo-home-muted)!important}
+#collection .card .price{color:var(--bibo-home-gold)!important}
+#collection .card .bibo-buy-now{color:var(--bibo-home-gold)!important;border-color:var(--bibo-home-rule)!important;background:transparent!important}
+.bibo-slider-controls button{background:transparent!important;border-color:var(--bibo-home-rule)!important;color:var(--bibo-home-ink)!important}
+#story{border-top:1px solid var(--bibo-home-rule);color:var(--bibo-home-ink)!important}
+#story h2{color:var(--bibo-home-ink)!important}
+#story p{color:var(--bibo-home-muted)!important}
+#story .bibo-story-link{color:var(--bibo-home-gold)!important}
+@media(max-width:650px){#collection .card{padding:12px!important}#collection .card .meta{line-height:1.45;font-size:12px!important}#collection .card .primary,#collection .card .bibo-buy-now{font-size:14px!important}}
 </style></html>
