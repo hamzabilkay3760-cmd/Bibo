@@ -858,4 +858,19 @@ body.bibo-home-view .bibo-welcome .bibo-welcome-footer{color:var(--bibo-home-mut
 }
 #biboPageTransition .bibo-loader-sub{margin-top:8px}
 #biboPageTransition .bibo-loader-rail{margin-top:38px}
+</style><style id="bibo-logo-polish-v11">
+/* Lock the header mark to the geometric centre, not the old relative offset. */
+.bibo-site-header{grid-template-columns:minmax(0,1fr) 116px minmax(0,1fr)!important;gap:10px!important;min-height:100px!important}
+.bibo-site-header .bibo-menu-trigger{grid-column:1;grid-row:1;justify-self:start}
+.bibo-site-header nav{grid-column:1;grid-row:1;justify-self:end;padding-left:48px}
+.bibo-site-header .bibo-cart-trigger{grid-column:3;grid-row:1;justify-self:end}
+.bibo-site-header .bibo-brand-logo{grid-column:2;grid-row:1;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:0!important;justify-self:center!important;align-self:center!important;width:116px!important;height:92px!important;background:transparent!important;isolation:auto!important}
+.bibo-site-header .bibo-brand-logo img{display:block;width:92px!important;height:92px!important;object-fit:contain;opacity:1!important;mix-blend-mode:multiply!important;filter:grayscale(1) invert(1) contrast(2.6)!important;background:transparent!important}
+@supports(mask-mode:luminance){
+  .bibo-site-header .bibo-brand-logo{filter:drop-shadow(0 2px 1px rgba(80,50,18,.28)) drop-shadow(0 4px 5px rgba(57,42,25,.15))}
+  .bibo-site-header .bibo-brand-logo img{opacity:0!important;visibility:hidden!important}
+  .bibo-site-header .bibo-brand-logo:after{content:"";position:absolute;inset:0;display:block;background:linear-gradient(135deg,#694310 0%,#b88939 24%,#9b6720 45%,#d4ac60 59%,#78501c 79%,#a67527 100%);mask-image:url("assets/bibo-logo.webp");mask-mode:luminance;mask-size:contain;mask-position:center;mask-repeat:no-repeat;pointer-events:none}
+}
+@media(max-width:1000px){.bibo-site-header nav{display:none!important}}
+@media(max-width:650px){.bibo-site-header{min-height:96px!important;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr)!important;padding:4px 4%!important;gap:4px!important}.bibo-site-header .bibo-brand-logo{width:104px!important;height:88px!important}.bibo-site-header .bibo-brand-logo img{width:88px!important;height:88px!important}}
 </style></html>
