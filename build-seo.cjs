@@ -129,7 +129,8 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
       const priority=role==='cover'||role==='detail'||(role==='card'&&kind==='category'&&index===0)?'high':eager?'auto':'low';
       const srcset=spec.variants.map(v=>'/assets/responsive/'+v.name+' '+v.width+'w').join(', ');
       const attrs=' width="'+spec.width+'" height="'+spec.height+'" srcset="'+srcset+'" sizes="'+sizes+'" loading="'+(eager?'eager':'lazy')+'" fetchpriority="'+priority+'" decoding="async"';
-      return tag.replace(/\s*\/?>$/,end=>attrs+end);
+      const fallback=spec.variants[1]||spec.variants[0];
+      return tag.replace('src="/assets/'+file+'"','src="/assets/responsive/'+fallback.name+'"').replace(/\s*\/?>$/,end=>attrs+end);
     }
     // Welcome bottles and detail photos are always eager; collection images use native lazy loading.
     if(kind==='home'){
@@ -150,7 +151,7 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
     html=html.replace('src="\'+p.img+\'" alt="BİBO','src="\'+(window.biboQuizImages[p.img]||p.img)+\'" decoding="async" alt="BİBO');
     // Timers stay idle while a hidden homepage carousel is not visible. Revealing it resumes the normal interval.
     html=html.replace('if(!paused&&!dragging)timer=setTimeout','if(!paused&&!dragging&&!document.hidden&&track.clientWidth>0)timer=setTimeout');
-    const warmup='<script id="bibo-perf-slide-warmup">(()=>{const track=document.querySelector(".hero-track");if(!track)return;let warmed=false;function warm(){if(warmed||!track.clientWidth||document.hidden)return;warmed=true;track.querySelectorAll("img[loading=lazy]").forEach(img=>{img.loading="eager"});if(observer)observer.disconnect()}const observer="IntersectionObserver" in window?new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))warm()}):null;if(observer)observer.observe(track);else window.addEventListener("hashchange",warm);document.addEventListener("visibilitychange",warm);window.addEventListener("pageshow",warm);warm()})();</script>';
+    const warmup="<script id=\"bibo-perf-slide-warmup\">(function biboWarmVisibleSlides(){\n  const track=document.querySelector(\".hero-track\");if(!track)return;\n  const slides=Array.from(track.querySelectorAll(\".hero-slide\"));if(!slides.length)return;\n  let near=false,frame=0;const supported=\"IntersectionObserver\" in window;\n  function warm(){\n    frame=0;if(document.hidden||!track.clientWidth||!track.getClientRects().length)return;\n    const rect=track.getBoundingClientRect();\n    if((supported&&!near)||rect.bottom< -200||rect.top>innerHeight+200)return;\n    let current=0,best=Infinity;\n    for(let i=0;i<slides.length;i++){const d=Math.abs(slides[i].getBoundingClientRect().left-rect.left);if(d<best){current=i;best=d}}\n    const indices=new Set([current,(current+1)%slides.length,(current+slides.length-1)%slides.length]);\n    for(const i of indices){const img=slides[i].querySelector(\"img\");if(!img)continue;if(i===current)img.setAttribute(\"fetchpriority\",\"auto\");if(img.loading===\"lazy\")img.loading=\"eager\"}\n  }\n  function schedule(){if(!frame&&!document.hidden)frame=requestAnimationFrame(warm)}\n  if(supported)new IntersectionObserver(entries=>{near=entries.some(e=>e.isIntersecting);if(near)schedule()},{rootMargin:\"200px 0px\"}).observe(track);\n  else window.addEventListener(\"scroll\",schedule,{passive:true});\n  track.addEventListener(\"scroll\",schedule,{passive:true});\n  window.addEventListener(\"hashchange\",schedule);window.addEventListener(\"pageshow\",schedule);\n  document.addEventListener(\"visibilitychange\",schedule);if(!supported)schedule();\n})();</script>";
     if(kind==='home')html=html.replace(/<\/html>$/,warmup+'</html>');
     return html;
   }
@@ -248,10 +249,10 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
 
   const supportPage=require('./support-page.cjs');
   const contact=supportPage.contactContent(origin,indexing,support);
-  files['iletisim.html']=contentPage('iletisim',contact.main,contact.metadata);
+  files['iletisim.html']=optimizeProductImages(contentPage('iletisim',contact.main,contact.metadata),'guide');
   const faqPage=require('./faq-page.cjs');
   const faq=faqPage.createFAQ(origin);
-  files['sss.html']=contentPage('sss',faq.main,faq.metadata);
+  files['sss.html']=optimizeProductImages(contentPage('sss',faq.main,faq.metadata),'guide');
 
   // V48: Google verification and analytics are explicitly live-only.
   const isLive=indexing===true&&origin==='https://www.biboparfum.com';
@@ -290,7 +291,7 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
     const catalog=require('./merchant-catalog.cjs').prepareMerchantCatalog(products,info,origin);
     files['merchant-catalog-preview.json']=JSON.stringify(catalog,null,2)+'\n';
   }
-  return files;
+  return require('./performance-pass.cjs')(files);
 }
 if(require.main===module){
  const fs=require('node:fs'),path=require('node:path');
