@@ -291,7 +291,7 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
     const catalog=require('./merchant-catalog.cjs').prepareMerchantCatalog(products,info,origin);
     files['merchant-catalog-preview.json']=JSON.stringify(catalog,null,2)+'\n';
   }
-  return require('./performance-pass.cjs')(files);
+  return require('./content-audit.cjs')(require('./performance-pass.cjs')(files));
 }
 if(require.main===module){
  const fs=require('node:fs'),path=require('node:path');
