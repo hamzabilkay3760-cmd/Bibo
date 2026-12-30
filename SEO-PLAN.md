@@ -76,3 +76,23 @@ Sorgular öneri niteliğindedir; gerçek hacim ve rekabet verisi Google Ads Anah
 - Anahtar Kelime Planlayıcı: https://support.google.com/google-ads/answer/7337243
 - Merchant Center ücretsiz listelemeleri: https://support.google.com/merchants/answer/13889434
 - IFRA konsantrasyon sınıflandırmaları: https://ifrafragrance.org/transparency-list/about-the-ifra-transparency-list
+
+
+## V48 — Search Console ve GA4 devreye alma kontrol listesi
+
+Bu sürümde Google hesapları açılmamıştır, hiçbir gerçek doğrulama kodu veya ölçüm kimliği eklenmemiştir. Preview'da canlı ölçüm ve indeksleme her durumda kapalıdır. Test sayfalarında çerez tercihleri menüden ve ilgili sayfa altlarından denenebilir; tercih sadece tarayıcıda saklanır, Google etiketi yüklenmez.
+
+### Canlıya geçiş (yazılımcı / hesap sahibi)
+
+1. Search Console'da `biboparfum.com` Domain mülkü oluştur veya mevcut mülkü doğrula. Google'ın verdiği TXT kaydını DNS yöneticisine ilet; mevcut DNS kayıtlarını silme/değiştirme. Alan adı mülkü için DNS doğrulaması gerekir. URL-prefix mülkü tercih edilirse Google'ın sağladığı HTML meta doğrulama kodunun yalnızca content kısmı `BIBO_GSC_VERIFICATION` değişkenine girilebilir.
+2. GA4'te BİBO Parfüm için web veri akışı oluştur veya mevcut mülkü doğrula. Gerçek `G-...` ölçüm kimliğini al; Google hesabı parolası veya özel anahtar gerekmez. Gelişmiş ölçümde otomatik form etkileşimleri, site içi arama, dış bağlantılar gibi otomatik olayları değerlendirin; bu uygulamada kontrol edilen manuel e-ticaret olayları esas alınır. Özellikle form içerikleri ve kişisel bilgiler ölçüme gönderilmemelidir.
+3. Kod ancak beş koşul birlikte sağlandığında Google Analytics açar: `VERCEL_ENV=production`, `BIBO_PUBLIC_ORIGIN=https://www.biboparfum.com`, `BIBO_ENABLE_INDEXING=1`, `BIBO_ENABLE_ANALYTICS=1` ve geçerli `BIBO_GA4_MEASUREMENT_ID=G-...`. Gerçek alan adı tarayıcıda ayrıca kontrol edilir. Test projesine bu ayarlar girilmez.
+4. Çerez envanteri, Google Analytics kullanım amacı, saklama/aktarım koşulları ve aydınlatma metinleri hesap sahibi ve uzmanıyla tamamlanmadan ölçüm açılmaz. Basic consent mode: Google etiketi ancak açık tercih sonrası yüklenir; reklam depolaması, reklam kişiselleştirmesi ve reklam kullanıcı verisi varsayılan olarak kapalı kalır. Tercih geri alınabilir. İzin durumu tarayıcıda saklanır; siteyi çalıştıran sepet depolaması bundan bağımsızdır.
+5. Canlı sayfada Search Console doğrulamasını tamamla; gerçek alan adı üzerinden sitemap.xml erişimini doğrula, ardından Search Console'da https://www.biboparfum.com/sitemap.xml gönder. Test sitemap'i gönderilmez. Search Console ve GA4 mülkleri bağlanabilir; yönetim panelinde erişimler gerekli.
+6. Tag Assistant / GA4 DebugView ile izin öncesi sıfır Google bağlantısı, kabul/ret ve geri alma, ürün görüntüleme, koleksiyon görüntüleme, sepete ekleme/çıkarma, sepet ve ödeme başlangıcı olaylarını gerçek cihazda doğrula. Ürün kimlikleri şimdilik `bibo-regale` benzeri sabit analitik kimliklerdir, gerçek ürün SKU/Merchant Center identifikasyonları kesinleşince eşleştir. `purchase` yalnızca doğrulanmış başarılı gerçek ödeme onayından sonra işlem kimliğiyle (tekrar gönderilmeyecek şekilde) bağlanır; prototipte satın alma simülasyonu sayılmaz.
+7. Google etiketi ve ölçüm ID'si bağlanmadan veriler akmaz; Search Console sahiplik doğrulaması olmadan indeks raporları görünmez. Bu aşamada Google sıralaması veya organik trafik ölçülmüş değildir.
+
+Resmi dokümanlar:
+- Search Console mülkiyet doğrulama: https://support.google.com/webmasters/answer/9008080
+- Google basic consent mode: https://developers.google.com/tag-platform/security/guides/consent
+- GA4 e-ticaret olayları: https://developers.google.com/analytics/devguides/collection/ga4/ecommerce
