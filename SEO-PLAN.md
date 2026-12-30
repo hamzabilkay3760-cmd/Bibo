@@ -113,3 +113,11 @@ Resmi dokümanlar:
 ## V50 — Onaylanan GS1 barkod eşleştirmesi
 
 Marka sahibi ilk altı GTIN numarasını REGALE, POTERE, ETERNO, AUREA, PERLA, FIORE sırasıyla doğruladı. Kalan dört barkod henüz ürünlere atanmadığı için açık repoya veya katalog çıktısına alınmadı. Tek kaynak `merchant-catalog.cjs` içindeki `assignedGtins` eşleştirmesidir; her ürünün yapılandırılmış verisinde `gtin13` ve test Merchant kataloğunda `gtin` aynı değer kullanır. Altı barkod EAN-13 kontrol basamağı ve benzersizlik kontrollerinden geçti. Hesap sahibinin eşleştirme beyanı esas alındı; bağımsız GS1 tahsis sorgusu yapılmadı. Canlı ödeme, stok, alan adı ve Merchant onayları beklediğinden katalog hâlâ gönderime kapalıdır, test indekslenmez. Önceki V49'daki eksik GTIN notu bu sürümle çözülmüştür.
+
+
+## V51 — Mobil, tablet ve masaüstü kullanılabilirlik düzeni
+
+- Ürün detayında 900 px ve altındaki ekranlar için sıkışmayan tek sütun, uyarlanabilir şişe yüksekliği ve ürün rengine dokunmadan 44 px ürün geçiş hedefleri. 480 px altında fiyat / sepete ekleme dikey; 360 px altında koleksiyon kartları tek sütun. Daha geniş ekranların mevcut görünümü korunur.
+- Mobil sepette ürün adı, adet ve fiyat küçük ekranlarda taşmayacak şekilde satırlara ayrıldı. Adet butonları 44 px, form alanları min-width:0 ve dialog dinamik ekran yüksekliğine uyumlu. Ödeme sistemi halen test; hiçbir gerçek sipariş oluşturulmaz.
+- Menü, sepet ve koku testi açıkken arka plan kaydırması ve odak erişimi kontrol edilir; menü/sepet klavye odağını içeride tutar, kapanınca önceki görünür kontrole döner. Menüye Hakkımızda erişimi, sepet kapatma ve ürün oklarına açıklayıcı erişilebilir adlar eklendi. Ana sayfa fragmanları sticky header altında kalmasın diye kaydırma konumu düzeltildi. Klavye odağı vitrindeyken otomatik geçiş bekler; mevcut 5 sn otomatik ve manuel kaydırma korunur.
+- 12 HTML çıktısında gömülü JS sözdizimi ve JSON-LD doğrulandı; katman kilidi mantığı izole sahte DOM ile denendi. GTIN, fiyat, stok taslağı ve test noindex korunur. Gerçek Safari/Chrome ekran görüntüsü ve dokunmatik cihaz testi bu ortamda tarayıcı motoru bulunmadığından yapılamadı; gerçek cihaz kabul testi açık kalır.
