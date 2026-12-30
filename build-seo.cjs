@@ -1,4 +1,4 @@
-function generateBiboSEO(source, origin, indexing=false, responsive={}, measurement={}){
+function generateBiboSEO(source, origin, indexing=false, responsive={}, measurement={}, support={}){
   const pMatch=source.match(/const products=(\[[\s\S]*?\]);let basket/);
   if(!pMatch)throw Error('BİBO products missing');
   const products=JSON.parse(pMatch[1]); if(products.length!==6)throw Error('Expected six products');
@@ -156,7 +156,7 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
   }
 
   const guidePaths=['/koku-rehberi','/koku-rehberi/extrait-de-parfum-nedir','/koku-rehberi/koku-piramidi-nedir'];
-  const guideLinks='<nav class="bibo-seo-links" aria-label="Koku rehberi ve koleksiyonlar"><a href="/erkek-parfum">Erkek parfümleri</a><a href="/kadin-parfum">Kadın parfümleri</a><a href="/koku-rehberi">Koku rehberi</a><a href="/koku-rehberi/extrait-de-parfum-nedir">Extrait de Parfum nedir?</a><a href="/koku-rehberi/koku-piramidi-nedir">Koku piramidi nedir?</a></nav>';
+  const guideLinks='<nav class="bibo-seo-links" aria-label="Koku rehberi ve koleksiyonlar"><a href="/erkek-parfum">Erkek parfümleri</a><a href="/kadin-parfum">Kadın parfümleri</a><a href="/koku-rehberi">Koku rehberi</a><a href="/koku-rehberi/extrait-de-parfum-nedir">Extrait de Parfum nedir?</a><a href="/koku-rehberi/koku-piramidi-nedir">Koku piramidi nedir?</a><a href="/iletisim">İletişim</a></nav>';
   const contentCss='<style id="bibo-seo-content">.bibo-seo-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin:20px auto;padding:12px 0;border-block:1px solid #a995711f}.bibo-seo-links a{min-height:44px;display:inline-flex;align-items:center;color:inherit;text-decoration:underline;text-underline-offset:4px;font-size:14px}.bibo-seo-content{color:#302b25;max-width:1240px;margin:auto;padding:clamp(24px,5vw,64px) 5% 15px}.bibo-crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:#655641;margin:0 0 20px}.bibo-crumb a{text-decoration:underline;text-underline-offset:3px}.bibo-seo-content h1{font:400 clamp(36px,5vw,66px)/1.08 Georgia,serif;letter-spacing:-.025em;margin:12px 0 18px;color:#302b25}.bibo-seo-content .bibo-seo-lead{font-size:clamp(16px,2vw,19px);max-width:740px;color:#514940;line-height:1.7;margin:0 0 28px}.bibo-seo-content .bibo-seo-prose{max-width:770px;margin:auto}.bibo-seo-content .bibo-seo-prose h2{font:400 clamp(25px,3vw,34px)/1.15 Georgia,serif;margin:32px 0 12px}.bibo-seo-prose p,.bibo-seo-prose li{font-size:16px;line-height:1.75;color:#514940}.bibo-seo-prose a:not(.bibo-seo-action){color:#64481f;text-decoration:underline;text-underline-offset:3px}.bibo-seo-action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;background:#3b3025;color:#fff7e8!important;border:1px solid #3b3025;border-radius:5px;text-decoration:none;font:inherit;font-weight:600;cursor:pointer}.bibo-seo-choices{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}.bibo-seo-choices .bibo-seo-action.secondary{background:transparent;color:#3b3025!important}.bibo-seo-compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 30px}.bibo-seo-compare a{display:flex;flex-direction:column;gap:8px;padding:17px;border:1px solid #9f9078;border-radius:5px;text-decoration:none!important;color:#302b25!important;background:#e3ded4}.bibo-seo-compare strong{font:24px Georgia,serif}.bibo-seo-compare small{color:#625649;font-size:13px;line-height:1.5}.bibo-seo-compare span{font-size:14px;line-height:1.55}.bibo-card-family{font-size:14px!important;color:#5e4d37!important;line-height:1.4;min-height:2.8em;text-align:center;margin:5px 0}.bibo-seo-category .bibo-seo-content{padding-inline:0}.bibo-seo-category .bibo-seo-content h1{margin-top:0}html[data-bibo-content="erkek"] #collection .card img{scale:1.10;transform-origin:center 54%}.bibo-product-family{font-weight:600;color:inherit}.bibo-product-context{font-size:14px;line-height:1.6}.bibo-product-context a{text-decoration:underline;text-underline-offset:3px}@media(max-width:650px){.bibo-seo-content{padding:28px 5% 10px}.bibo-seo-compare{grid-template-columns:1fr}.bibo-seo-links{gap:0 16px}.bibo-card-family{font-size:12px!important}.bibo-seo-content .bibo-seo-lead{font-size:16px}}</style>';
   const footer=source.match(/<footer class="bibo-info-footer">[\s\S]*?<\/footer>/)?.[0];
   if(!footer)throw Error('Footer missing');
@@ -246,6 +246,10 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
     files[article.path.slice(1)+'.html']=optimizeProductImages(contentPage(article.key,main,{title:article.meta,desc:article.desc,url,image:article.image,type:'article',schema}),'guide');
   }
 
+  const supportPage=require('./support-page.cjs');
+  const contact=supportPage.contactContent(origin,indexing,support);
+  files['iletisim.html']=contentPage('iletisim',contact.main,contact.metadata);
+
   // V48: Google verification and analytics are explicitly live-only.
   const isLive=indexing===true&&origin==='https://www.biboparfum.com';
   const gaId=isLive&&measurement.enabled===true&&/^G-[A-Z0-9]{6,20}$/.test(measurement.id||'')?measurement.id:'';
@@ -275,9 +279,9 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
 
   const polish=require('./storefront-polish.cjs');
   const checkout=require('./checkout-preview.cjs');
-  for(const path of Object.keys(files))if(path.endsWith('.html'))files[path]=checkout(polish(addMeasurement(files[path],path)),info.map(item=>Number(item.price)));
+  for(const path of Object.keys(files))if(path.endsWith('.html'))files[path]=supportPage.decorate(checkout(polish(addMeasurement(files[path],path)),info.map(item=>Number(item.price))),path);
   files['robots.txt']=indexing?'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n':'User-agent: *\nDisallow: /\n';
-  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[origin+'/',...info.map(x=>x.url),...categories.map(c=>origin+'/'+c.slug),...guidePaths.map(p=>origin+p)].map(u=>'  <url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>\n';
+  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[origin+'/',...info.map(x=>x.url),...categories.map(c=>origin+'/'+c.slug),...guidePaths.map(p=>origin+p),origin+'/iletisim'].map(u=>'  <url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>\n';
   // V49: machine-readable draft only on non-indexable preview builds; never a submitted feed.
   if(!indexing){
     const catalog=require('./merchant-catalog.cjs').prepareMerchantCatalog(products,info,origin);
@@ -295,7 +299,8 @@ if(require.main===module){
  const source=fs.readFileSync('index.html','utf8');
  const responsive=JSON.parse(fs.readFileSync('bibo-responsive-v47.json','utf8'));
  const measurement={enabled:process.env.BIBO_ENABLE_ANALYTICS==='1',id:process.env.BIBO_GA4_MEASUREMENT_ID||'',verification:process.env.BIBO_GSC_VERIFICATION||''};
- const files=generateBiboSEO(source,origin,indexing,responsive,measurement);
+ const support={preview:process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='bibo-tasarim-v1',testWhatsapp:process.env.BIBO_TEST_WHATSAPP_NUMBER||''};
+ const files=generateBiboSEO(source,origin,indexing,responsive,measurement,support);
  for(const [name,content] of Object.entries(files)){const target=path.join('dist',name);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,content)}
  console.log('BİBO SEO: '+Object.keys(files).length+' files, indexing '+(indexing?'enabled':'DISABLED'));
 }
