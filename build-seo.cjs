@@ -75,6 +75,7 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
   const brandschema={'@type':'Brand',name:'BİBO'};
   const mainDesc='BİBO Parfüm Evi: 50 ml Extrait de Parfum kadın ve erkek parfümleri. Altı imza kokuyu keşfet, koku testiyle tercihini belirle. Ücretsiz kargo.';
   const typeLabel=p=>p.cat+' Parfümü';
+  const {productGtin}=require('./merchant-catalog.cjs');
   const info=products.map((p,i)=>{
     const title=p.name+' | '+intent[i].short+' 50 ml | BİBO';
     const desc=intent[i].meta;
@@ -83,7 +84,7 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
     const image=origin+'/'+p.img;
     const price=sections[i].match(/<div class="product-buy"><strong>([^<]+)<\/strong>/)?.[1].replace(/[^\d,]/g,'').replace(',','.');
     if(!price||!Number.isFinite(Number(price)))throw Error('Price missing: '+p.name);
-    return {title,desc,url,image,price,schema:{'@context':'https://schema.org','@type':'Product','@id':url+'#product',name:'BİBO '+p.name+' Extrait de Parfum 50 ml',description:fullDescription,image:[image],url,brand:brandschema,category:typeLabel(p),additionalProperty:[{'@type':'PropertyValue',name:'Parfüm türü',value:'Extrait de Parfum'},{'@type':'PropertyValue',name:'Hacim',value:'50 ml'}],offers:{'@type':'Offer',url,price,priceCurrency:'TRY'}}};
+    return {title,desc,url,image,price,schema:{'@context':'https://schema.org','@type':'Product','@id':url+'#product',name:'BİBO '+p.name+' Extrait de Parfum 50 ml',description:fullDescription,image:[image],url,gtin13:productGtin(p.name),brand:brandschema,category:typeLabel(p),additionalProperty:[{'@type':'PropertyValue',name:'Parfüm türü',value:'Extrait de Parfum'},{'@type':'PropertyValue',name:'Hacim',value:'50 ml'}],offers:{'@type':'Offer',url,price,priceCurrency:'TRY'}}};
   });
   const homeSchema={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:'BİBO Parfüm Evi',inLanguage:'tr-TR'},{'@type':'Organization','@id':origin+'/#organization',name:'BİBO Parfüm',url:origin+'/',logo:origin+'/assets/bibo-logo.webp'},{'@type':'ItemList',name:'BİBO Parfüm Koleksiyonu',itemListElement:products.map((p,i)=>({'@type':'ListItem',position:i+1,name:'BİBO '+p.name,url:info[i].url}))}]};
   function applyMeta(html,m){

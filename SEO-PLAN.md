@@ -108,3 +108,8 @@ Resmi dokümanlar:
 - Canlıya geçmeden önce: işletme ve alan adı doğrulaması; gerçek GTIN'lerin ürünlerle tek tek eşleştirilmesi; çalışan ödeme, stok ve sipariş sistemi (testte gerçek ödeme yok); canlı ürün sayfası/checkout/Offer şemasında eşleşen fiyat ve stok; Türkiye ücretsiz kargo, 1–3 iş günü hazırlık ile gerçek taşıma sürelerinin ayrımı; güncel iade ve teslimat politikası; ürün görseli ve URL erişimi. Ardından hesap sahibi Merchant Center veri kaynağı ekler ve güncel katalog otomatik beslenir. Stok bittiğinde hem sitede hem katalogda aynı anda out_of_stock görünmelidir. Reklamlar ayrıca ve yalnızca onayla açılır.
 - Google resmi ürün veri gereksinimleri: https://support.google.com/merchants/answer/7052112
 - Google ürün verisi optimizasyonu: https://support.google.com/merchants/answer/7380908
+
+
+## V50 — Onaylanan GS1 barkod eşleştirmesi
+
+Marka sahibi ilk altı GTIN numarasını REGALE, POTERE, ETERNO, AUREA, PERLA, FIORE sırasıyla doğruladı. Kalan dört barkod henüz ürünlere atanmadığı için açık repoya veya katalog çıktısına alınmadı. Tek kaynak `merchant-catalog.cjs` içindeki `assignedGtins` eşleştirmesidir; her ürünün yapılandırılmış verisinde `gtin13` ve test Merchant kataloğunda `gtin` aynı değer kullanır. Altı barkod EAN-13 kontrol basamağı ve benzersizlik kontrollerinden geçti. Hesap sahibinin eşleştirme beyanı esas alındı; bağımsız GS1 tahsis sorgusu yapılmadı. Canlı ödeme, stok, alan adı ve Merchant onayları beklediğinden katalog hâlâ gönderime kapalıdır, test indekslenmez. Önceki V49'daki eksik GTIN notu bu sürümle çözülmüştür.
