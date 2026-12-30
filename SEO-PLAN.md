@@ -96,3 +96,15 @@ Resmi dokümanlar:
 - Search Console mülkiyet doğrulama: https://support.google.com/webmasters/answer/9008080
 - Google basic consent mode: https://developers.google.com/tag-platform/security/guides/consent
 - GA4 e-ticaret olayları: https://developers.google.com/analytics/devguides/collection/ga4/ecommerce
+
+
+## V49 — Merchant Center ürün veri kaynağı hazırlığı (30 Aralık 2026)
+
+- Altı BİBO ürünü için Google veri alanlarını hazırlayan `merchant-catalog.cjs` modülü eklendi. Fiyat, ürün açıklaması, görsel ve bağlantı alanları sayfa üreticisinin aynı verisinden alınır. Analitik ve katalog kimlikleri aynı `bibo-regale` biçimindedir; bunlar gerçek GTIN değildir.
+- Marka sahibinin stokta mevcut dediği altı ürün, taslakta `in_stock` olarak işaretlenmiştir. Bu bir açılış stoğu anlık görüntüsüdür; GitHub deposu halka açık olduğundan kesin stok adetleri repoya ve test sitesine yazılmadı. Gerçek stok adedi ve satış sonrası düşüş ileride yetkili stok sisteminde yönetilmelidir.
+- GS1 barkodları alınmış olmakla birlikte gerçek ürün bazlı GTIN numaraları henüz sağlanmadığından altı GTIN alanı null bırakıldı. Yeni satış ürünü olduğu varsayımıyla condition=new hazırlık alanı kullanıldı; lansmanda teyit edilir.
+- Test çıktısı `/merchant-catalog-preview.json` yalnızca taslaktır, Google'a yüklenmez. Preview alan adlarını hedefleyen bir XML yoktur. Test sayfalarının noindex/robots engeli korunur. Taslak JSON'a X-Robots-Tag de uygulanır. Canlı derleme bu taslağı üretmez; hiçbir derleme otomatik Merchant XML oluşturmaz.
+- `buildMerchantFeed` ileride canlı veri ile çağrılabilecek, GTIN basamak/check-digit, tekrarsız ID/GTIN, canlı URL, fiyat, stok ve gerekli alan kontrollerini yapan bağımsız XML üreticisidir. Tüm canlı kontroller onaylanmadan ve güncel ürün verisi doğru şekilde verilmeden XML üretmez. Hiçbir Google hesabına bağlanmaz veya veri göndermez. GS1 numarasının formatı, gerçek tahsisin kanıtı değildir.
+- Canlıya geçmeden önce: işletme ve alan adı doğrulaması; gerçek GTIN'lerin ürünlerle tek tek eşleştirilmesi; çalışan ödeme, stok ve sipariş sistemi (testte gerçek ödeme yok); canlı ürün sayfası/checkout/Offer şemasında eşleşen fiyat ve stok; Türkiye ücretsiz kargo, 1–3 iş günü hazırlık ile gerçek taşıma sürelerinin ayrımı; güncel iade ve teslimat politikası; ürün görseli ve URL erişimi. Ardından hesap sahibi Merchant Center veri kaynağı ekler ve güncel katalog otomatik beslenir. Stok bittiğinde hem sitede hem katalogda aynı anda out_of_stock görünmelidir. Reklamlar ayrıca ve yalnızca onayla açılır.
+- Google resmi ürün veri gereksinimleri: https://support.google.com/merchants/answer/7052112
+- Google ürün verisi optimizasyonu: https://support.google.com/merchants/answer/7380908
