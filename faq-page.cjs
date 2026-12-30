@@ -24,7 +24,7 @@ const GROUPS=[
       },
       {
         "q": "Parfümlerin kalıcılığı ne kadar?",
-        "a": "Kalıcılık; cilt yapısı, uygulama, ortam sıcaklığı ve koku karakterine göre değişebilir. Bu nedenle her kullanıcı için kesin bir saat garantisi vermiyoruz."
+        "a": "BİBO parfümlerimiz için 12 saat kalıcılık garantisi sunuyoruz. Kokunun hissedilen yoğunluğu ise cilt yapısına, uygulama şekline ve ortam sıcaklığına göre değişebilir."
       },
       {
         "q": "Ürünlerin koku notalarını nereden öğrenebilirim?",

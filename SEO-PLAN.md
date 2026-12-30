@@ -140,3 +140,6 @@ Marka sahibi ilk altı GTIN numarasını REGALE, POTERE, ETERNO, AUREA, PERLA, F
 ## V54 — Sıkça sorulan sorular
 - /sss: dört kategoride 15 soru, yerel details/summary açılır yanıtları, mobil uyumlu kategori navigasyonu ve iletişim desteğine bağlantı. Kullanıcı tarafından belirlenen ücretsiz kargo, 1–3 iş günü kargoya teslim, 50 ml Extrait de Parfum ve kapıda ödeme olmaması bilgileri korunmuştur. Henüz kurulmamış ödeme ve kargo entegrasyonları çalışıyor gibi gösterilmez. İade metni var olan koşullara bağlanır.
 - FAQPage yapılandırılmış verisi görünür yanıtlarla aynıdır; arama sonucu özel görünüm garantisi yoktur. Sitemap, menü ve uygun sayfaların alt navigasyonu güncellendi. 14 HTML çıktısında script ve JSON-LD kontrolü başarılı; gerçek cihaz görsel testi henüz yapılmadı. Test WhatsApp kapsamı ve robots engeli korunur. Canlı siteye dokunulmadı.
+
+## V55 — Kalıcılık garantisi
+- Marka sahibinin kişisel deneyimi ve açık talebi doğrultusunda SSS yanıtında 12 saat kalıcılık garantisi belirtildi; algılanan yoğunluğun değişkenliği ayrı ifade edildi. Görünür yanıt ve FAQ yapılandırılmış verisi eşleşiyor. Bu kişisel test bağımsız/genel ürün performans doğrulaması değildir. Canlı satıştan önce altı ürün için destekleyici test ve garanti uygulama koşulları netleştirilmeli.
