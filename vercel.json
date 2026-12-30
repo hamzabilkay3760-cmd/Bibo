@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "mkdir -p dist && cp index.html dist/ && unzip -o BIBO-V21-yayin.zip 'assets/*.webp' -d dist && cp assets/*.png dist/assets/ && cp regale-360.png aurea-360.png dist/ && cp assets/bibo-logo.webp dist/assets/ && unzip -o BIBO-responsive-v47.zip -d dist && node build-seo.cjs",
+  "buildCommand": "mkdir -p dist && unzip -qo BIBO-V21-yayin.zip 'assets/*.webp' -d dist && unzip -qo BIBO-responsive-v47.zip -d dist && cp assets/*.png assets/bibo-logo.webp dist/assets && cp index.html regale-360.png aurea-360.png dist && node build-seo.cjs",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "headers": [
