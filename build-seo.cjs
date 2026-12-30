@@ -16,31 +16,69 @@ function generateBiboSEO(source, origin, indexing=false){
   });
   const escape=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const textOnly=v=>v.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim();
-  const descs=sections.map((part,i)=>{
-    const p=part.match(/<section class="guide-section bibo-about-product"><h3>Ürün hakkında<\/h3><p>([\s\S]*?)<\/p>/);
-    if(!p)throw Error('Description missing: '+names[i]);
-    return textOnly(p[1]);
-  });
-  // Actual BİBO fragrance profiles; search intent is based on notes, not competitor names.
+  // Original BİBO copy based only on the existing approved notes.
   const intent=[
-    {label:'Ferah ve odunsu',short:'Ferah, odunsu erkek parfümü',notes:'Bergamot · Ananas · Paçuli',fit:'Narenciye ve meyvemsi açılışı odunsu bir sonla sevenler için dengeli bir seçenek.'},
-    {label:'Sıcak ve aromatik',short:'Sıcak, aromatik erkek parfümü',notes:'Nane · Lavanta · Tonka fasulyesi',fit:'Nane ve lavanta ferahlığının ardından tonka ve benzoin sıcaklığına yönelenler için.'},
-    {label:'Meyvemsi ve miskli',short:'Meyvemsi, miskli erkek parfümü',notes:'Çarkıfelek meyvesi · Şeftali · Misk',fit:'Tropikal meyvelerin canlılığını yumuşak misk ve odunsu notalarla birlikte sevenler için.'},
-    {label:'Amber ve beyaz çiçekler',short:'Amber, çiçeksi kadın parfümü',notes:'Acı badem · Sümbülteber · Kakao',fit:'Acı badem, beyaz çiçekler ve kakaonun sıcak karakterinden hoşlananlar için.'},
-    {label:'Aromatik ve çiçeksi',short:'Lavanta, vanilyalı kadın parfümü',notes:'Neroli · Lavanta · Bourbon vanilyası',fit:'Lavanta, portakal çiçeği ve vanilyayı dengeli bir kompozisyonda sevenler için.'},
-    {label:'Ferah ve çiçeksi',short:'Ferah, çiçeksi kadın parfümü',notes:'Bergamot · Beyaz şeftali · Misk',fit:'Narenciye, beyaz şeftali, çiçekler ve miskin aydınlık karakterini tercih edenler için.'}
-  ];
+    {
+        "label": "Ferah ve odunsu",
+        "short": "Ferah odunsu erkek parfümü",
+        "notes": "Bergamot · Ananas · Paçuli",
+        "description": "REGALE, ferah ve odunsu bir erkek parfümü arayanlar için narenciye ile meyvemsi notaları buluşturur. Bergamot ve limonla açılan koku, ananas ve pembe biberle canlılık kazanır; huş ağacı, paçuli ve miskle dengelenir.",
+        "fit": "Temiz, canlı ve odunsu kokuları seviyorsan iş günlerinde, gündelik buluşmalarda veya akşam kullanımında tercih edebilirsin.",
+        "meta": "BİBO REGALE, bergamot, ananas ve paçuli notalarıyla ferah odunsu erkek parfümü. 50 ml Extrait de Parfum. Koku piramidini keşfet; ücretsiz kargo."
+    },
+    {
+        "label": "Sıcak ve aromatik",
+        "short": "Aromatik ve tonkalı erkek parfümü",
+        "notes": "Nane · Lavanta · Tonka fasulyesi",
+        "description": "POTERE, sıcak aromatik karakteriyle ferahlık ve derinliği bir araya getiren bir erkek parfümüdür. Nane, bergamot ve lavantanın canlı açılışından sonra tonka fasulyesi ve benzoin yumuşak, sıcak bir iz bırakır.",
+        "fit": "Sıcak, belirgin ve hafif tatlı koku karakterlerinden hoşlanıyorsan özellikle serin günler ve akşam kombinleri için değerlendirebilirsin.",
+        "meta": "BİBO POTERE; nane, lavanta, tonka fasulyesi ve benzoinle sıcak aromatik erkek parfümü. 50 ml Extrait de Parfum. Ücretsiz kargo."
+    },
+    {
+        "label": "Meyvemsi ve miskli",
+        "short": "Meyvemsi miskli erkek parfümü",
+        "notes": "Çarkıfelek meyvesi · Şeftali · Misk",
+        "description": "ETERNO, tropikal meyvelerin canlılığını miskli ve odunsu bir karakterle buluşturan bir erkek parfümüdür. Çarkıfelek meyvesi, şeftali ve ahududu açılışına müge eşlik eder; sandal ağacı, vanilya ve misk kokuyu yumuşatır.",
+        "fit": "Klasik narenciye veya baharat ağırlıklı kokulardan farklı, meyvemsi ve enerjik bir karakter arıyorsan ETERNO’yu keşfet.",
+        "meta": "BİBO ETERNO; tropikal meyveler, sandal ağacı ve miskle meyvemsi erkek parfümü. 50 ml Extrait de Parfum. Ücretsiz kargo."
+    },
+    {
+        "label": "Amber ve beyaz çiçekler",
+        "short": "Amber çiçeksi kadın parfümü",
+        "notes": "Acı badem · Sümbülteber · Kakao",
+        "description": "AUREA, beyaz çiçeklerin zarafetiyle kakaonun sıcaklığını bir araya getiren amber-çiçeksi bir kadın parfümüdür. Acı bademin ardından Sambac yasemini ve sümbülteber belirginleşir; kavrulmuş tonka fasulyesi ve kakao kompozisyonu tamamlar.",
+        "fit": "Sıcak, çiçeksi ve tatlı koku karakterlerini seviyorsan özenle hazırlandığın akşamlarda ve özel buluşmalarda AUREA’yı tercih edebilirsin.",
+        "meta": "BİBO AUREA; yasemin, sümbülteber, acı badem ve kakao ile amber çiçeksi kadın parfümü. 50 ml Extrait de Parfum. Ücretsiz kargo."
+    },
+    {
+        "label": "Aromatik ve çiçeksi",
+        "short": "Lavantalı vanilyalı kadın parfümü",
+        "notes": "Neroli · Lavanta · Bourbon vanilyası",
+        "description": "PERLA, lavanta ve vanilyanın farklı karakterlerini dengeli bir çiçeksi kadın parfümünde buluşturur. Neroli ve mandalinanın aydınlık açılışını Fransız lavantası, portakal çiçeği ve Sambac yasemini izler; Bourbon vanilyası, misk ve sedirle yumuşar.",
+        "fit": "Çiçeksi bir parfümde aromatik ferahlığı ve sıcak vanilyayı birlikte arıyorsan gündüzden akşama PERLA sana eşlik edebilir.",
+        "meta": "BİBO PERLA; lavanta, portakal çiçeği ve Bourbon vanilyası notalı kadın parfümü. 50 ml Extrait de Parfum. Ücretsiz kargo."
+    },
+    {
+        "label": "Ferah ve çiçeksi",
+        "short": "Ferah miskli çiçeksi kadın parfümü",
+        "notes": "Bergamot · Beyaz şeftali · Misk",
+        "description": "FIORE, narenciye, beyaz şeftali ve miskle ferah çiçeksi bir kadın parfümü karakteri sunar. Bergamot ve mandalinayla aydınlanan açılış, portakal çiçeği ve vetiverle gelişir; Akigalawood, Ambrofix ve miskle tamamlanır.",
+        "fit": "Temiz hissi veren, aydınlık meyvemsi ve çiçeksi kokuları seviyorsan gündelik kullanımda veya ilkbahar ve yaz günlerinde FIORE’yi değerlendirebilirsin.",
+        "meta": "BİBO FIORE; bergamot, beyaz şeftali, portakal çiçeği ve miskle ferah çiçeksi kadın parfümü. 50 ml Extrait de Parfum. Ücretsiz kargo."
+    }
+];
+  const descs=intent.map(x=>x.description);
   const categories=[
-    {slug:'erkek-parfum',name:'Erkek parfümleri',key:'erkek',ids:[0,1,2],intro:'Ferah odunsu, sıcak aromatik ve meyvemsi üç farklı koku karakteri. BİBO erkek koleksiyonunun tamamı Extrait de Parfum formunda, 50 ml.',desc:'BİBO erkek parfümleri: ferah odunsu REGALE, sıcak aromatik POTERE ve meyvemsi ETERNO. 50 ml Extrait de Parfum koleksiyonunu keşfet.'},
-    {slug:'kadin-parfum',name:'Kadın parfümleri',key:'kadin',ids:[3,4,5],intro:'Sıcak amber-çiçeksi, aromatik çiçeksi ve ferah çiçeksi üç koku karakteri. BİBO kadın koleksiyonunun tamamı Extrait de Parfum formunda, 50 ml.',desc:'BİBO kadın parfümleri: amber-çiçeksi AUREA, aromatik PERLA ve ferah çiçeksi FIORE. 50 ml Extrait de Parfum koleksiyonunu keşfet.'}
+    {slug:'erkek-parfum',name:'Erkek parfümleri',key:'erkek',ids:[0,1,2],intro:'Ferah odunsu erkek parfümü, sıcak aromatik kokular veya meyvemsi miskli bir karakter: kendi tarzına uygun üç farklı BİBO imza kokusunu keşfet. Tüm erkek koleksiyonu 50 ml Extrait de Parfum formunda.',desc:'BİBO erkek parfümleri: ferah odunsu REGALE, sıcak aromatik POTERE ve meyvemsi ETERNO. 50 ml Extrait de Parfum. Ücretsiz kargo.'},
+    {slug:'kadin-parfum',name:'Kadın parfümleri',key:'kadin',ids:[3,4,5],intro:'Beyaz çiçekler ve kakao, lavanta ve vanilya ya da aydınlık narenciye ve misk: BİBO kadın parfümlerinde üç farklı koku karakteri. Tüm koleksiyon 50 ml Extrait de Parfum formunda.',desc:'BİBO kadın parfümleri: amber çiçeksi AUREA, lavantalı vanilyalı PERLA ve ferah miskli FIORE. 50 ml Extrait de Parfum. Ücretsiz kargo.'}
   ];
   const brandschema={'@type':'Brand',name:'BİBO'};
-  const mainDesc='BİBO Parfüm Evi’nin altı imza kokusunu keşfet. Kadın ve erkek Extrait de Parfum koleksiyonu, 50 ml parfümler ve kişisel koku testi.';
+  const mainDesc='BİBO Parfüm Evi: 50 ml Extrait de Parfum kadın ve erkek parfümleri. Altı imza kokuyu keşfet, koku testiyle tercihini belirle. Ücretsiz kargo.';
   const typeLabel=p=>p.cat+' Parfümü';
   const info=products.map((p,i)=>{
-    const title='BİBO '+p.name+' | '+intent[i].short+' 50 ml';
-    const desc='BİBO '+p.name+' – '+intent[i].short+'. '+intent[i].notes.replace(/ · /g,', ')+'. Extrait de Parfum, 50 ml.';
-    const fullDescription=descs[i];
+    const title=p.name+' | '+intent[i].short+' 50 ml | BİBO';
+    const desc=intent[i].meta;
+    const fullDescription=descs[i]+' '+intent[i].fit;
     const url=origin+urls[i];
     const image=origin+'/'+p.img;
     const price=sections[i].match(/<div class="product-buy"><strong>([^<]+)<\/strong>/)?.[1].replace(/[^\d,]/g,'').replace(',','.');
@@ -97,10 +135,11 @@ function generateBiboSEO(source, origin, indexing=false){
   function categorySchema(c,url){
     return {'@context':'https://schema.org','@type':'CollectionPage',name:c.name,description:c.desc,url,inLanguage:'tr-TR',mainEntity:{'@type':'ItemList',itemListElement:c.ids.map((i,j)=>({'@type':'ListItem',position:j+1,name:'BİBO '+names[i],url:info[i].url}))}};
   }
-  const homeTitle='BİBO Parfüm | Kadın & Erkek Extrait de Parfum 50 ml';
+  const homeTitle='BİBO Parfüm | Kadın ve Erkek Extrait de Parfum 50 ml';
   let home=source.slice(0,detailsStart)+source.slice(detailsEnd);
   home=addFooterLinks(common(home));
   home=home.replace('href="#erkek"','href="/erkek-parfum"').replace('href="#kadin"','href="/kadin-parfum"');
+  home=home.replace('Günlük hayatın içinde kendine ait bir iz bırak. BİBO’nun kadın ve erkek parfüm koleksiyonunu keşfet.','Günlük hayatın içinde kendine ait bir iz bırak. BİBO’nun kadın ve erkek Extrait de Parfum koleksiyonunu keşfet.');
   home=applyMeta(home,{title:homeTitle,desc:mainDesc,url:origin+'/',image:info[0].image,type:'website',schema:homeSchema});
   // The home heading describes the brand; product slide headings are subordinate.
   home=home.replace(/<h1>(REGALE|POTERE|ETERNO|AUREA|PERLA|FIORE)<\/h1>/g,'<h2 class="bibo-slide-heading">$1</h2>');
@@ -116,7 +155,7 @@ function generateBiboSEO(source, origin, indexing=false){
     const name=names[i];
     page=page.replace('<h2>'+name+'</h2>','<h1 class="bibo-product-title">'+name+'</h1>');
     const category=categories.find(c=>c.ids.includes(i));
-    page=page.replace(/(<section class="guide-section bibo-about-product"><h3>Ürün hakkında<\/h3><p>[\s\S]*?<\/p>)(<\/section>)/,(_,start,end)=>start+'<p class="bibo-product-family">'+intent[i].label+'</p><p>'+intent[i].fit+'</p><p class="bibo-product-context"><a href="/'+category.slug+'">'+category.name+'</a> · <a href="/koku-rehberi">Koku seçme rehberi</a></p>'+end);
+    page=page.replace(/(<section class="guide-section bibo-about-product"><h3>Ürün hakkında<\/h3><p>[\s\S]*?<\/p>)(<\/section>)/,(_,start,end)=>'<section class="guide-section bibo-about-product"><h3>Ürün hakkında</h3><p>'+escape(descs[i])+'</p><p class="bibo-product-family">'+intent[i].label+'</p><p>'+intent[i].fit+'</p><p class="bibo-product-context"><a href="/'+category.slug+'">'+category.name+'</a> · <a href="/koku-rehberi">Koku seçme rehberi</a></p>'+end);
     page=page.replace(/\.product-info(\s*>\s*|\s+)h2/g,'.product-info$1:is(h2,h1.bibo-product-title)');
     page=page.replace(/href="#(collection|story|erkek|kadin|products)"/g,'href="/#$1"');
     // Direct product routes use normal links and keep the existing detail layout and colors.
