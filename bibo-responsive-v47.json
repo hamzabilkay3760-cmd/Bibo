@@ -1,0 +1,188 @@
+{
+  "0d86701368b5a255.webp": {
+    "width": 1199,
+    "height": 1312,
+    "originalBytes": 375840,
+    "variants": [
+      {
+        "name": "0d86701368b5a255-w480-f0fc285630.webp",
+        "width": 480,
+        "height": 525,
+        "bytes": 38752,
+        "psnr": 40,
+        "alphaDiff": 0
+      },
+      {
+        "name": "0d86701368b5a255-w800-db1f6f0176.webp",
+        "width": 800,
+        "height": 875,
+        "bytes": 74842,
+        "psnr": 42.7,
+        "alphaDiff": 0
+      },
+      {
+        "name": "0d86701368b5a255-w1199-9884371cfd.webp",
+        "width": 1199,
+        "height": 1312,
+        "bytes": 98806,
+        "psnr": 46.3,
+        "alphaDiff": 0
+      }
+    ]
+  },
+  "459aa49721f8de0d.webp": {
+    "width": 1086,
+    "height": 1448,
+    "originalBytes": 794090,
+    "variants": [
+      {
+        "name": "459aa49721f8de0d-w480-c01b2da3fe.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 75926,
+        "psnr": 34.9,
+        "alphaDiff": 0
+      },
+      {
+        "name": "459aa49721f8de0d-w800-bc0a8f590b.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 159624,
+        "psnr": 38.5,
+        "alphaDiff": 0
+      },
+      {
+        "name": "459aa49721f8de0d-w1086-04a69d1672.webp",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 187330,
+        "psnr": 42.7,
+        "alphaDiff": 0
+      }
+    ]
+  },
+  "5ad5462d6d698fae.webp": {
+    "width": 1199,
+    "height": 1312,
+    "originalBytes": 414076,
+    "variants": [
+      {
+        "name": "5ad5462d6d698fae-w480-5b13d576a2.webp",
+        "width": 480,
+        "height": 525,
+        "bytes": 40730,
+        "psnr": 38.6,
+        "alphaDiff": 0
+      },
+      {
+        "name": "5ad5462d6d698fae-w800-af05b30e85.webp",
+        "width": 800,
+        "height": 875,
+        "bytes": 80884,
+        "psnr": 41.7,
+        "alphaDiff": 0
+      },
+      {
+        "name": "5ad5462d6d698fae-w1199-7754913c0b.webp",
+        "width": 1199,
+        "height": 1312,
+        "bytes": 107752,
+        "psnr": 45.9,
+        "alphaDiff": 0
+      }
+    ]
+  },
+  "6815d9e425e32649.webp": {
+    "width": 1122,
+    "height": 1402,
+    "originalBytes": 765930,
+    "variants": [
+      {
+        "name": "6815d9e425e32649-w480-1f071a8319.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 68532,
+        "psnr": 35.3,
+        "alphaDiff": 0
+      },
+      {
+        "name": "6815d9e425e32649-w800-5000d4961d.webp",
+        "width": 800,
+        "height": 1000,
+        "bytes": 141662,
+        "psnr": 38.8,
+        "alphaDiff": 0
+      },
+      {
+        "name": "6815d9e425e32649-w1122-ab93e53edf.webp",
+        "width": 1122,
+        "height": 1402,
+        "bytes": 173998,
+        "psnr": 43.2,
+        "alphaDiff": 0
+      }
+    ]
+  },
+  "c888e0a5c105f638.webp": {
+    "width": 1086,
+    "height": 1448,
+    "originalBytes": 728952,
+    "variants": [
+      {
+        "name": "c888e0a5c105f638-w480-79d16a5f78.webp",
+        "width": 480,
+        "height": 640,
+        "bytes": 66054,
+        "psnr": 35.5,
+        "alphaDiff": 0
+      },
+      {
+        "name": "c888e0a5c105f638-w800-cc5890a979.webp",
+        "width": 800,
+        "height": 1067,
+        "bytes": 137376,
+        "psnr": 39.3,
+        "alphaDiff": 0
+      },
+      {
+        "name": "c888e0a5c105f638-w1086-2297ce4982.webp",
+        "width": 1086,
+        "height": 1448,
+        "bytes": 163918,
+        "psnr": 43.4,
+        "alphaDiff": 0
+      }
+    ]
+  },
+  "f607412ec3c4e6c2.webp": {
+    "width": 1199,
+    "height": 1312,
+    "originalBytes": 375884,
+    "variants": [
+      {
+        "name": "f607412ec3c4e6c2-w480-f6b737ffc5.webp",
+        "width": 480,
+        "height": 525,
+        "bytes": 38774,
+        "psnr": 40.2,
+        "alphaDiff": 0
+      },
+      {
+        "name": "f607412ec3c4e6c2-w800-be5c151706.webp",
+        "width": 800,
+        "height": 875,
+        "bytes": 74838,
+        "psnr": 42.9,
+        "alphaDiff": 0
+      },
+      {
+        "name": "f607412ec3c4e6c2-w1199-93c1be667b.webp",
+        "width": 1199,
+        "height": 1312,
+        "bytes": 101372,
+        "psnr": 46.1,
+        "alphaDiff": 0
+      }
+    ]
+  }
+}

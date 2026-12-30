@@ -1,6 +1,17 @@
 {
   "framework": null,
-  "buildCommand": "mkdir -p dist && cp index.html dist/ && unzip -o BIBO-V21-yayin.zip 'assets/*.webp' -d dist && cp assets/*.png dist/assets/ && cp regale-360.png aurea-360.png dist/ && cp assets/bibo-logo.webp dist/assets/ && node build-seo.cjs",
+  "buildCommand": "mkdir -p dist && cp index.html dist/ && unzip -o BIBO-V21-yayin.zip 'assets/*.webp' -d dist && cp assets/*.png dist/assets/ && cp regale-360.png aurea-360.png dist/ && cp assets/bibo-logo.webp dist/assets/ && unzip -o BIBO-responsive-v47.zip -d dist && node build-seo.cjs",
   "outputDirectory": "dist",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/assets/responsive/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
 }
