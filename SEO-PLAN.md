@@ -1,0 +1,78 @@
+# BİBO Parfüm — organik arama ve lansman planı
+
+Tarih: 30 Aralık 2026. Yalnızca bibo-tasarim-v1 test dalı. www.biboparfum.com canlı siteye, DNS'e, hesaplara veya reklam bütçesine müdahale edilmedi.
+
+## Araştırma ve konumlandırma
+
+İncelenen arama sonuçlarında pazaryerleri, muadil koku odaklı mağazalar ve uzman parfüm satıcıları bulunuyor. Aşağıdaki kıyaslama, görülen halka açık sayfaların içerik ve navigasyon yapısıdır; Google'daki kesin sıralama, trafik ya da aylık aranma hacmi ölçümü değildir.
+- EGZQTİK: Extrait/EDP, koleksiyon ayrımı, koku aileleri ve koku bulucu; 50 ml örnekleri 900 TL. https://egzotikparfum.com/
+- Safir: Odunsu ve çiçeksi koleksiyonlar, alt filtreler, Extrait de Parfum 50 ml ürün adları; incelenen odunsu örnekler 1.249 TL. https://safirparfum.com/collections/odunsu-parfumler
+- Tiyrus: Extrait de Parfum kategorisi, cinsiyet/hacim/koku türü filtreleri; 50 ml örnekleri kampanyalı 1.904,50–1.979,50 TL. https://tiyrus.com.tr/extrait-de-parfum
+- Arabica: Koku ailesine göre ürün keşfi, Extrait de Parfum 50 ml ürünleri; incelenen Mykonos örnekleri yaklaşık 1.979 TL. https://arabicaparfum.com.tr/odunsu-parfumler
+
+Görülen fiyatlar örnektir, değişebilir. Marka kıyası için aynı ürün niteliği veya kalite eşdeğerliği iddia edilmez. BİBO'nun konumu: kendi adıyla tanıtılan altı seçilmiş 50 ml Extrait de Parfum, 1.750 TL, ücretsiz kargo ve koku danışmanı. Rakip marka adları ve muadil ifadeleri müşteri yüzüne veya SEO metaverisine yazılmaz. Kanıtlanmamış kalıcılık, yoğunluk yüzdesi, değerlendirme ya da stok durumu kullanılmaz.
+
+## Arama niyeti — hedef sayfa haritası
+
+| Öncelik | Hedef sorgular | Sayfa |
+| --- | --- | --- |
+| 1 | BİBO parfüm, Bibo parfum, BİBO Extrait de Parfum | / |
+| 1 | erkek parfümü, erkek Extrait de Parfum 50 ml, erkek parfümleri | /erkek-parfum |
+| 1 | kadın parfümü, kadın Extrait de Parfum 50 ml, kadın parfümleri | /kadin-parfum |
+| 1 | ferah odunsu erkek parfümü, bergamotlu erkek parfümü | /parfum/regale |
+| 1 | sıcak aromatik erkek parfümü, lavantalı erkek parfümü, tonka notalı parfüm | /parfum/potere |
+| 1 | meyvemsi erkek parfümü, miskli erkek parfümü, tropikal meyve notalı parfüm | /parfum/eterno |
+| 1 | amber çiçeksi kadın parfümü, badem kakao notalı parfüm | /parfum/aurea |
+| 1 | lavantalı kadın parfümü, vanilyalı çiçeksi parfüm, neroli notalı parfüm | /parfum/perla |
+| 1 | ferah çiçeksi kadın parfümü, beyaz miskli koku (misk notası), şeftali notalı parfüm | /parfum/fiore |
+| 2 | parfüm nasıl seçilir, koku aileleri, günlük kullanıma uygun parfüm | /koku-rehberi |
+| 2 | extrait de parfum nedir, extrait edp edt farkı | /koku-rehberi/extrait-de-parfum-nedir |
+| 2 | koku piramidi nedir, üst orta alt nota ne demek | /koku-rehberi/koku-piramidi-nedir |
+
+Sorgular öneri niteliğindedir; gerçek hacim ve rekabet verisi Google Ads Anahtar Kelime Planlayıcı, kullanılan pazar/ülke Türkiye, dil Türkçe ile doğrulanır. Canlı site Search Console hesabı bağlı değil; indeks ve trafik durumu hakkında kesin hüküm verilmez. Canlı siteyi arama aracı üzerinden açma denemesi başarılı olmadı.
+
+## V45 uygulanmış teknik yapı
+
+- 12 ayrı statik HTML sayfası, birbirine bağlı, temiz URL'ler.
+- Başlık, benzersiz meta açıklama, tek H1, canonical, OG/Twitter metadata, ürün görsel alt metni.
+- Product + Offer (fiyat ve TRY), CollectionPage + ItemList, Article, WebSite, Organization JSON-LD.
+- Fiyatlar mevcut ürün kaynaklarından okunur. GTIN, stok, puan ve yorumlar uydurulmaz.
+- Ürün sayfalarında gerçek nota profili, kimlere uygun olduğu ve kategori/rehber bağlantıları.
+- Ayrı kadın/erkek kategorileri; üç koku rehberi. Koku testi ve mevcut kartlar korunur.
+- Sitemap: ana sayfa, 6 ürün, 2 kategori, 3 rehber.
+- Preview noindex/nofollow ve robots Disallow: /. Vercel hazır olsa bile canlı sitede indeksleme yapılmamıştır.
+- Üretim build kaynağı: index.html + build-seo.cjs + vercel.json. Ürün açıklamaları tek kaynaktan alınır; oluşturulan dist/ dosyaları yeniden üretilir.
+- V45 test yayınında 14 uç nokta (12 sayfa, robots.txt, sitemap.xml) HTTP 200; 12 sayfaya özel canonical ve noindex doğrulandı. JSON-LD ayrıştırma ve dahili bağlantı testleri geçti. Görsel cihaz ve ödeme akışı testleri ayrı yapılmalıdır.
+
+## Gerçek siteye geçiş — yazılımcı için
+
+1. Mevcut canlı site URL'leri ve Search Console dışa aktarımlarını kaydet; mevcut önemli adresleri yeni eşdeğer sayfalara 301 ile yönlendir. Eski URL'ler bilinmeden kör yönlendirme yapma.
+2. Ürün, fiyat, GTIN/barcode, gerçek stok, kargo, ödeme ve iade bilgilerini doğrula. Ödeme entegrasyonu testte gerçek işlem almıyor.
+3. Mevcut build işlemi Vercel'de çalışır. Başka sunucuda aynı asset hazırlama adımlarını ve Node build-seo.cjs komutunu uygula; dist içeriğini sun. Uzantısız /parfum/regale vb. adreslerin HTTP 200 sunulduğunu kontrol et.
+4. İndeksleme ancak açık canlı yayın onayıyla: BIBO_PUBLIC_ORIGIN=https://www.biboparfum.com, BIBO_ENABLE_INDEXING=1 ve VERCEL_ENV=production. Üretim koşullarını ayrıca kontrol et. Preview hiçbir durumda indekslenmemeli.
+5. Her URL için canonical gerçek canlı adrese, robots index/follow, robots.txt Allow + gerçek sitemap, HTTPS, HTTP 200, 404 ve gerçek yönlendirmeler kontrol edilir. Vercel preview ile gerçek siteyi karıştırma.
+6. Google Search Console'da alan adı doğrulanır; sitemap gönderilir; URL Denetleme ile ana sayfa, iki kategori ve 6 ürün kontrol edilir. Rich Results Test ile ürün verisini doğrula. Erişim yoksa kullanıcı/yazılımcıdan yetkilendirme iste.
+7. Gerçek satın alma tamamlandıktan sonra Merchant Center ücretsiz listelemeler için doğrulanmış ürün verileri (fiyat, stok, GTIN varsa, kargo ve iade) hazırlanır. Gerçek olmayan satın alma veya stok durumu bildirilmez.
+8. Mobil performans ve kullanıcı deneyimi: LCP ≤2,5 sn, INP ≤200 ms, CLS ≤0,1 hedefle (gerçek kullanıcı verisi 75. yüzdelik). Açılış logosu ve çalışan animasyonları korunarak optimize et. Bu metriklerin ölçümü henüz yapılmadı.
+
+## İlk 90 gün — sürdürülebilir çalışma
+
+- İlk hafta (canlı yayın sonrasında): Site haritası, 404/301, indeks durumu, ürün zengin sonuç uygunluğu, ölçüm ve mobil cihaz testi; başlangıç verileri kaydedilir.
+- 2–4. hafta: Search Console'dan markalı ve markasız sorguları ayır; gösterim, tıklama, CTR ve ortalama konum trendlerini kategori ve ürün bazında karşılaştır. Gerçek satın alma ölçümü etkinleştirildikten sonra organik siparişleri takip et.
+- 2. ay: Gösterim alıp az tıklanan sorguları title/açıklama ve içerik kalitesi yönünden incele. Müşteri sorularından yararlanılarak gerçekten faydalı 1–2 özgün rehber üret; ör. mevsime göre koku seçimi, ferah kokular ile sıcak kokuların farkı. Var olmayan ürün ailesi için boş sayfa açma.
+- 3. ay: Organik satın alma ve markasız görünürlük hedeflerini başlangıç verileriyle karşılaştır. İyi performans gösteren içerikleri iyileştir; gerçek kullanıcı yorumları, ürün fotoğrafları, güvenilir marka tanıtımları ve ilgili yayınlarda doğal editoryal bağlantılar geliştir.
+- Her ay: Search Console (tıklama/gösterim/CTR/konum + indeks ve ürün raporları); ürün ve stok verisi tutarlılığı; mobil performans; bozuk link ve 404'ler; organik siparişler. Mutlak sıralama garanti edilmez.
+- Reklam isteğe bağlıdır: marka ve yüksek satın alma niyetli sorgular için küçük kontrollü test, ödeme ve dönüşüm ölçümü hazır olduğunda. Organik sıralama reklam harcamasıyla satın alınmaz.
+- Hitbot, yapay tıklama, sahte yorum, toplu düşük kaliteli içerik, satın alma amaçlı link ağı, anahtar kelime doldurma kullanılmaz.
+
+## Temel resmi kaynaklar
+
+- Google SEO başlangıç kılavuzu: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- E-ticaret site yapısı: https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure
+- Merchant listing: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+- Google spam ilkeleri: https://developers.google.com/search/docs/essentials/spam-policies
+- Search Console performans: https://support.google.com/webmasters/answer/17010961
+- Core Web Vitals: https://developers.google.com/search/docs/appearance/core-web-vitals
+- Anahtar Kelime Planlayıcı: https://support.google.com/google-ads/answer/7337243
+- Merchant Center ücretsiz listelemeleri: https://support.google.com/merchants/answer/13889434
+- IFRA konsantrasyon sınıflandırmaları: https://ifrafragrance.org/transparency-list/about-the-ifra-transparency-list
