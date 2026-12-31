@@ -1,4 +1,6 @@
 function generateBiboSEO(source, origin, indexing=false, responsive={}, measurement={}, support={}){
+  const paymentReadiness=require('./payment-readiness.cjs');
+  source=paymentReadiness.footer(source,indexing);
   const pMatch=source.match(/const products=(\[[\s\S]*?\]);let basket/);
   if(!pMatch)throw Error('BİBO products missing');
   const products=JSON.parse(pMatch[1]); if(products.length!==6)throw Error('Expected six products');
@@ -249,10 +251,12 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
 
   const supportPage=require('./support-page.cjs');
   const contact=supportPage.contactContent(origin,indexing,support);
+  contact.main=contact.main.replace('<div class="bibo-support-discover">',paymentReadiness.companyBlock()+'<div class="bibo-support-discover">');
   files['iletisim.html']=optimizeProductImages(contentPage('iletisim',contact.main,contact.metadata),'guide');
   const faqPage=require('./faq-page.cjs');
   const faq=faqPage.createFAQ(origin);
   files['sss.html']=optimizeProductImages(contentPage('sss',faq.main,faq.metadata),'guide');
+  for(const page of paymentReadiness.pages(origin,indexing))files[page.slug+'.html']=optimizeProductImages(contentPage(page.slug,page.main,page.metadata),'guide');
 
   // V48: Google verification and analytics are explicitly live-only.
   const isLive=indexing===true&&origin==='https://www.biboparfum.com';
@@ -283,9 +287,9 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
 
   const polish=require('./storefront-polish.cjs');
   const checkout=require('./checkout-preview.cjs');
-  for(const path of Object.keys(files))if(path.endsWith('.html'))files[path]=faqPage.decorate(supportPage.decorate(checkout(polish(addMeasurement(files[path],path)),info.map(item=>Number(item.price))),path),path);
+  for(const path of Object.keys(files))if(path.endsWith('.html'))files[path]=paymentReadiness.decorate(faqPage.decorate(supportPage.decorate(checkout(polish(addMeasurement(files[path],path)),info.map(item=>Number(item.price))),path),path),path);
   files['robots.txt']=indexing?'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n':'User-agent: *\nDisallow: /\n';
-  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[origin+'/',...info.map(x=>x.url),...categories.map(c=>origin+'/'+c.slug),...guidePaths.map(p=>origin+p),origin+'/iletisim',origin+'/sss'].map(u=>'  <url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>\n';
+  files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[origin+'/',...info.map(x=>x.url),...categories.map(c=>origin+'/'+c.slug),...guidePaths.map(p=>origin+p),origin+'/iletisim',origin+'/sss',...paymentReadiness.paths.map(p=>origin+p)].map(u=>'  <url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>\n';
   // V49: machine-readable draft only on non-indexable preview builds; never a submitted feed.
   if(!indexing){
     const catalog=require('./merchant-catalog.cjs').prepareMerchantCatalog(products,info,origin);

@@ -113,7 +113,7 @@ const GROUPS=[
         "a": "İade talebinizi sipariş numaranızla birlikte destek ekibine iletebilirsiniz. Cayma hakkı, istisnalar ve iade süreci için İptal ve İade Koşulları bölümünü inceleyin; yasal haklarınız saklıdır.",
         "links": [
           [
-            "#iade-kosullari",
+            "/teslimat-ve-iade",
             "İptal ve İade Koşulları"
           ],
           [
