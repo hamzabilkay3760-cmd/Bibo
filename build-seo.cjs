@@ -295,7 +295,10 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
     const catalog=require('./merchant-catalog.cjs').prepareMerchantCatalog(products,info,origin);
     files['merchant-catalog-preview.json']=JSON.stringify(catalog,null,2)+'\n';
   }
-  return require('./content-audit.cjs')(require('./performance-pass.cjs')(files));
+  const storefront=require('./content-audit.cjs')(require('./performance-pass.cjs')(files));
+  // V64: isolated non-indexable test booklet library; not linked or generated in production.
+  if(support.preview&&!indexing)require('./portrait-booklets.cjs')(storefront,{source,products,sections,responsive});
+  return storefront;
 }
 if(require.main===module){
  const fs=require('node:fs'),path=require('node:path');
