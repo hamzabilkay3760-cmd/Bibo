@@ -1,19 +1,16 @@
 'use strict';
 const MOTION_CSS = `
-/* V60: cinematic motion only. Existing art, theme, dimensions and links stay intact. */
+/* V61: cinematic motion only. Existing art, theme, dimensions and links stay intact. */
 @media (prefers-reduced-motion: no-preference) {
-  /* The existing logo remains visible; a brief line sweep echoes the reference. */
+  /* Opening: original emblem and Parfüm Evi only; never add a progress line. */
   #biboPageTransition.is-active .bibo-loader-emblem img {
     animation: biboV60Emblem .53s cubic-bezier(.16,1,.3,1) both !important;
   }
   #biboPageTransition.is-active .bibo-loader-sub {
     animation: biboV60Text .42s cubic-bezier(.16,1,.3,1) .12s both !important;
   }
-  #biboPageTransition.is-active .bibo-loader-sub::before {
-    content:"";display:block;position:absolute;left:25%;right:25%;bottom:calc(1.3em + 7px);
-    height:1px;background:currentColor;pointer-events:none;transform-origin:center;
-    animation:biboV60Line .42s cubic-bezier(.16,1,.3,1) .08s both;
-  }
+  #biboPageTransition .bibo-loader-sub::before,
+  #biboPageTransition .bibo-loader-sub::after {content:none!important;display:none!important}
   /* The two cover bottles enter individually; typography follows without hiding controls. */
   html.bibo-v60-ready body.bibo-home-view .bibo-welcome-copy>span,
   html.bibo-v60-ready body.bibo-home-view .bibo-welcome-copy>h1,
@@ -53,11 +50,15 @@ const MOTION_CSS = `
   html[data-bibo-product].bibo-v60-ready .static-detail .product-info>.bibo-product-title,
   html[data-bibo-product].bibo-v60-ready .static-detail .product-info>p,
   html[data-bibo-product].bibo-v60-ready .static-detail .product-info>.facts {
-    animation:biboV60Text .65s cubic-bezier(.16,1,.3,1) both!important;
+    animation:biboV60Text .55s cubic-bezier(.16,1,.3,1) .13s both!important;
   }
-  html[data-bibo-product].bibo-v60-ready .static-detail .product-info>.bibo-product-title {animation-delay:.11s!important}
-  html[data-bibo-product].bibo-v60-ready .static-detail .product-info>p {animation-delay:.18s!important}
-  html[data-bibo-product].bibo-v60-ready .static-detail .product-info>.facts {animation-delay:.25s!important}
+  html[data-bibo-product].bibo-v60-ready .static-detail .product-info>.bibo-product-title {animation-delay:.21s!important}
+  html[data-bibo-product].bibo-v60-ready .static-detail .product-info>p {animation-delay:.29s!important}
+  html[data-bibo-product].bibo-v60-ready .static-detail .product-info>.facts {animation-delay:.34s!important}
+  /* The new page is immediately readable; an incoming motion replaces a blocking veil. */
+  html[data-bibo-content].bibo-v60-ready .bibo-seo-content h1 {
+    animation:biboV60Text .55s cubic-bezier(.16,1,.3,1) both!important;
+  }
   /* Reproduce the gentle header logo contraction on scroll without changing header height or button targets. */
   .bibo-site-header .bibo-brand-logo img,
   .bibo-site-header .bibo-brand-logo::before,
@@ -68,8 +69,7 @@ const MOTION_CSS = `
   html.bibo-v60-scrolled .bibo-site-header .bibo-brand-logo::before,
   html.bibo-v60-scrolled .bibo-site-header .bibo-brand-logo::after {scale:.82}
 }
-@keyframes biboV60Emblem{from{opacity:.68;transform:scale(.96)}to{opacity:1;transform:none}}
-@keyframes biboV60Line{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes biboV60Emblem{from{opacity:.86;transform:scale(.96)}to{opacity:1;transform:none}}
 @keyframes biboV60Bottle{from{opacity:.48;translate:0 14px;transform:scale(.965)}to{opacity:1;translate:0 0;transform:none}}
 @keyframes biboV60Text{from{opacity:.76;translate:0 10px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:reduce){
@@ -91,7 +91,8 @@ const MOTION_JS = `
   };
   const overlay=document.getElementById('biboPageTransition');
   if(overlay?.classList.contains('is-active')){
-    const finish=()=>{overlay.removeEventListener('animationend',onEnd);start()};
+    let finished=false;
+    const finish=()=>{if(finished)return;finished=true;overlay.removeEventListener('animationend',onEnd);overlay.classList.remove('is-active');start()};
     const onEnd=event=>{if(event.target===overlay)finish()};
     overlay.addEventListener('animationend',onEnd);
     // Even if the user returns to the tab or animations are interrupted, no content is blocked.
@@ -147,3 +148,4 @@ function optimizeStorefront(files){
   return files;
 }
 module.exports=optimizeStorefront;
+
