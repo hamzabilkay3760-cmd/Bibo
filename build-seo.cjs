@@ -355,6 +355,8 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
       files[path]=h.replace(anchor,section=>section+pairedMarkup(i,false));
     }
   }
+  // V72: one optional gift note, ephemeral and test-only.
+  if(support.preview&&!indexing){const giftPreview=require('./gift-preview.cjs');for(const path of Object.keys(files))if(path.endsWith('.html'))files[path]=giftPreview(files[path],path);}
   files['robots.txt']=indexing?'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n':'User-agent: *\nDisallow: /\n';
   files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[origin+'/',...info.map(x=>x.url),...categories.map(c=>origin+'/'+c.slug),...guidePaths.map(p=>origin+p),origin+'/iletisim',origin+'/sss',...paymentReadiness.paths.map(p=>origin+p)].map(u=>'  <url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>\n';
   // V49: machine-readable draft only on non-indexable preview builds; never a submitted feed.
