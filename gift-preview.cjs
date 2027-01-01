@@ -1,5 +1,5 @@
 'use strict';
-// V75: single-sided gift card with its real product QR visible during live note entry.
+// V77: separate gift selection and note per fragrance; no accidental card for unselected products.
 // QR matrices (41×41, ECC M) encode only stable test booklet URLs, with four-module quiet zones.
 // Production needs public booklet routes and regenerated QR matrices before fulfillment.
 // The note lives only in the same ephemeral draft as delivery details.
@@ -16,58 +16,94 @@ main{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;g
 @media print{html,body{background:white!important;padding:0;margin:0}header,.side-label{display:none!important}main{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start;gap:2mm;padding:0;margin:0}.gift-print-page{width:90mm;flex:0 0 90mm;break-inside:avoid;page-break-inside:avoid;margin:0}.gift-print-card{width:90mm!important;height:60mm!important;margin:0;border:.25mm solid #93764a}}
 `;
 const giftRuntime='  const giftPrintCss='+JSON.stringify(printCss)+';\n  const giftQrOrigin='+JSON.stringify(QR_ORIGIN)+';\n  const giftQrRows='+JSON.stringify(QR_ROWS)+';\n'+String.raw`
-  function giftPreviewCard(noteId,placeholder){
-    const names=giftPrintNames(),name=names[0];
-    const qr=name?'<div class="bibo-gift-qr-panel"><strong>'+name+'</strong><a class="bibo-gift-qr" href="'+giftQrOrigin+'/koku-portresi/'+name.toLowerCase()+'" target="_blank" rel="noopener" aria-label="'+name+' dijital kitapçığını aç">'+giftQrSvg(name)+'</a><small>Koku portreni keşfet</small></div>':'';
-    return '<div class="bibo-gift-paper'+(name?' bibo-gift-paper-qr':'')+'" aria-label="Not kartı önizlemesi"><span class="bibo-gift-signature">BİBO</span><p id="'+noteId+'" class="bibo-gift-message">'+placeholder+'</p><span class="bibo-gift-motto">Görünmez, Unutulmaz.</span>'+qr+'</div>'+(names.length>1?'<p class="bibo-gift-help">Sepetteki her farklı koku için kendine ait QR kodlu ayrı bir kart hazırlanır.</p>':'');
-  }
-  function giftOption(){
-    return '<section class="bibo-gift-option" aria-label="Hediye seçeneği"><label class="bibo-gift-choice" for="biboGiftSelected"><input type="checkbox" id="biboGiftSelected"><span><strong>Hediye olarak gönder</strong><small>Dilersen BİBO not kartına kişisel bir mesaj ekle. Hediye paketinde fiyat bilgisi yer almayacak.</small></span></label><div class="bibo-gift-details" id="biboGiftDetails" hidden><label class="bibo-gift-note-label" for="biboGiftNote">Not kartın <span>(isteğe bağlı)</span></label><textarea id="biboGiftNote" maxlength="180" rows="3" disabled autocomplete="off" placeholder="Örneğin: İyi ki varsın…"></textarea><span class="bibo-gift-count" id="biboGiftCount">0 / 180</span>'+giftPreviewCard('biboGiftPreview','Notunuz burada görünecek.')+'<p class="bibo-gift-help">Teslimat için alıcının adını, adresini ve telefonunu; sipariş iletişimi için kendi e-postanı gir. Kartın üzerindeki QR kod, hediye edilen kokunun dijital kitapçığını açar.</p></div></section>';
+  function giftCartNames(){
+    return [...new Set(keys().map(i=>products[i].name).filter(n=>Object.prototype.hasOwnProperty.call(giftQrRows,n)))];
   }
   function normalizedGiftNote(value){return String(value||'').slice(0,180);}
+  function giftNoteFor(name){return normalizedGiftNote(draft.giftCards?.[name]).trim();}
+  function giftPreviewCard(name,noteId,placeholder){
+    const qr='<div class="bibo-gift-qr-panel"><strong>'+name+'</strong><a class="bibo-gift-qr" href="'+giftQrOrigin+'/koku-portresi/'+name.toLowerCase()+'" target="_blank" rel="noopener" aria-label="'+name+' dijital kitapçığını aç">'+giftQrSvg(name)+'</a><small>Koku portreni keşfet</small></div>';
+    return '<div class="bibo-gift-paper bibo-gift-paper-qr" aria-label="'+name+' not kartı önizlemesi"><span class="bibo-gift-signature">BİBO</span><p id="'+noteId+'" class="bibo-gift-message">'+placeholder+'</p><span class="bibo-gift-motto">Görünmez, Unutulmaz.</span>'+qr+'</div>';
+  }
+  function giftProductOption(name,single){
+    const choice=single?'':'<label class="bibo-gift-item-label" for="biboGiftItem-'+name+'"><input type="checkbox" id="biboGiftItem-'+name+'" disabled><strong>'+name+'</strong><span>Hediye olarak seç</span></label>';
+    return '<section class="bibo-gift-product" aria-label="'+name+' hediye seçeneği">'+choice+'<div class="bibo-gift-product-details" id="biboGiftProduct-'+name+'" hidden><label class="bibo-gift-note-label" for="biboGiftNote-'+name+'">'+(single?'Not kartın':name+' için not')+' <span>(isteğe bağlı)</span></label><textarea id="biboGiftNote-'+name+'" maxlength="180" rows="3" disabled autocomplete="off" placeholder="Örneğin: İyi ki varsın…"></textarea><span class="bibo-gift-count" id="biboGiftCount-'+name+'">0 / 180</span>'+giftPreviewCard(name,'biboGiftPreview-'+name,'Notunuz burada görünecek.')+'</div></section>';
+  }
+  function giftOption(){
+    const names=giftCartNames(),single=names.length===1;
+    return '<section class="bibo-gift-option" aria-label="Hediye seçeneği"><label class="bibo-gift-choice" for="biboGiftSelected"><input type="checkbox" id="biboGiftSelected"><span><strong>Hediye olarak gönder</strong><small>Dilersen seçtiğin kokuya kişisel bir mesaj ekle. Hediye paketinde fiyat bilgisi yer almayacak.</small></span></label><div class="bibo-gift-details" id="biboGiftDetails" hidden>'+(single?'':'<p class="bibo-gift-prompt">Hangi kokuyu hediye etmek istersin?</p><p class="bibo-gift-help">Bir veya daha fazla koku seçebilirsin.</p>')+names.map(name=>giftProductOption(name,single)).join('')+'<p class="bibo-gift-help" id="biboGiftSelectionStatus" role="status"></p><p class="bibo-gift-help">Tüm sipariş aynı teslimat adresine gönderilir. Teslimat alıcısının adını, adresini ve telefonunu; sipariş iletişimi için kendi e-postanı gir. Her seçilen koku için kendine ait QR kodlu bir kart hazırlanır.</p></div></section>';
+  }
+  function giftControls(form){
+    const names=giftCartNames(),single=names.length===1;
+    return names.map(name=>({name,single,pick:single?null:form.querySelector('#biboGiftItem-'+name),panel:form.querySelector('#biboGiftProduct-'+name),note:form.querySelector('#biboGiftNote-'+name),count:form.querySelector('#biboGiftCount-'+name),preview:form.querySelector('#biboGiftPreview-'+name)}));
+  }
   function bindGift(form){
-    const checkbox=form.querySelector('#biboGiftSelected'),details=form.querySelector('#biboGiftDetails'),note=form.querySelector('#biboGiftNote'),count=form.querySelector('#biboGiftCount'),preview=form.querySelector('#biboGiftPreview');
-    if(!checkbox||!details||!note||!count||!preview)return;
-    const labels={fullName:['Ad Soyad','Alıcının adı ve soyadı'],phone:['Telefon','Alıcının teslimat telefonu'],email:['E-posta','Sipariş e-postanız'],address:['Teslimat adresi','Alıcının teslimat adresi']};
-    function paintNote(){
-      const value=normalizedGiftNote(note.value);
-      if(note.value!==value)note.value=value;
-      draft.giftNote=checkbox.checked?value:'';
-      count.textContent=value.length+' / 180';
-      preview.textContent=value.trim()||'Notunuz burada görünecek.';
+    const checkbox=form.querySelector('#biboGiftSelected'),details=form.querySelector('#biboGiftDetails'),status=form.querySelector('#biboGiftSelectionStatus'),items=giftControls(form);
+    if(!checkbox||!details||!items.length||items.some(x=>!x.panel||!x.note||!x.count||!x.preview||(!x.single&&!x.pick)))return;
+    const labels={fullName:['Ad Soyad','Teslimat alıcısının adı ve soyadı'],phone:['Telefon','Alıcının teslimat telefonu'],email:['E-posta','Sipariş e-postanız'],address:['Teslimat adresi','Alıcının teslimat adresi']};
+    // If the shopper removed every selected gift, never silently gift a different product.
+    const previousNames=Object.keys(draft.giftCards||{});
+    if(previousNames.length&&!items.some(item=>previousNames.includes(item.name))){draft.giftSelected=false;draft.giftCards=Object.create(null);}
+    checkbox.checked=draft.giftSelected===true;
+    for(const item of items){
+      const selected=checkbox.checked&&Object.prototype.hasOwnProperty.call(draft.giftCards||{},item.name);
+      if(item.pick)item.pick.checked=selected;
+      item.note.value=selected?normalizedGiftNote(draft.giftCards[item.name]):'';
     }
-    function syncChoice(clearWhenOff){
-      draft.giftSelected=checkbox.checked;
-      details.hidden=!checkbox.checked;
-      note.disabled=!checkbox.checked;
-      if(!checkbox.checked&&clearWhenOff){note.value='';draft.giftNote='';}
+    function syncChoice(){
+      const active=checkbox.checked,cards=Object.create(null);
+      draft.giftSelected=active;details.hidden=!active;
+      for(const item of items){
+        if(item.pick){item.pick.disabled=!active;if(!active)item.pick.checked=false;}
+        const selected=active&&(item.single||item.pick?.checked===true);
+        item.panel.hidden=!selected;item.note.disabled=!selected;
+        if(!selected)item.note.value='';
+        const value=normalizedGiftNote(item.note.value);
+        if(item.note.value!==value)item.note.value=value;
+        if(selected)cards[item.name]=value;
+        item.count.textContent=value.length+' / 180';
+        item.preview.textContent=value.trim()||'Notunuz burada görünecek.';
+      }
+      draft.giftCards=cards;
+      const amount=Object.keys(cards).length;
+      const missing=active&&amount===0;
+      checkbox.setCustomValidity(missing?'Lütfen hediye etmek istediğin en az bir kokuyu seç.':'');
+      if(status)status.textContent=active?(missing?'Hediye etmek istediğin kokuyu seç.':(items.length>1?amount+' hediye kartı hazırlanacak.':'')):'';
       for(const [field,names] of Object.entries(labels)){
         const label=form.querySelector('[data-gift-label="'+field+'"]');
-        if(label)label.textContent=names[checkbox.checked?1:0];
+        if(label)label.textContent=names[active?1:0];
       }
       const name=form.querySelector('[data-delivery-field="fullName"]');
-      if(name)name.placeholder=checkbox.checked?'Alıcının adı ve soyadı':'Adınız ve soyadınız';
-      paintNote();
+      if(name)name.placeholder=active?'Teslimat alıcısının adı ve soyadı':'Adınız ve soyadınız';
     }
-    checkbox.checked=draft.giftSelected===true;
-    note.value=checkbox.checked?normalizedGiftNote(draft.giftNote):'';
-    checkbox.addEventListener('change',()=>syncChoice(true));
-    note.addEventListener('input',paintNote);
-    syncChoice(false);
+    checkbox.addEventListener('change',syncChoice);
+    for(const item of items){
+      if(item.pick)item.pick.addEventListener('change',syncChoice);
+      item.note.addEventListener('input',syncChoice);
+    }
+    syncChoice();
   }
   function captureGift(form){
-    const checkbox=form.querySelector('#biboGiftSelected'),note=form.querySelector('#biboGiftNote');
+    const checkbox=form.querySelector('#biboGiftSelected'),items=giftControls(form),cards=Object.create(null);
     draft.giftSelected=checkbox?.checked===true;
-    draft.giftNote=draft.giftSelected?normalizedGiftNote(note?.value).trim():'';
+    if(draft.giftSelected)for(const item of items)if(item.note&&(item.single||item.pick?.checked===true))cards[item.name]=normalizedGiftNote(item.note.value).trim();
+    draft.giftCards=cards;
+    const missing=draft.giftSelected&&Object.keys(cards).length===0;
+    if(checkbox)checkbox.setCustomValidity(missing?'Lütfen hediye etmek istediğin en az bir kokuyu seç.':'');
+    if(missing){checkbox.reportValidity();return false;}
+    return true;
   }
   function giftReviewMarkup(){
-    if(draft.giftSelected!==true)return '';
-    const note=normalizedGiftNote(draft.giftNote).trim();
-    return '<section class="bibo-gift-review" aria-label="Hediye siparişi"><div class="bibo-review-top"><h3>Hediye olarak gönderilecek</h3><button class="bibo-edit-link" type="button" onclick="guestCheckout()">Düzenle</button></div>'+giftPreviewCard('biboGiftReviewText','')+(note?'':'<p class="bibo-gift-help">Kişisel not kartı eklenmedi.</p>')+'<p class="bibo-gift-help">Hediye paketindeki kartta fiyat bulunmaz. Kartın üzerindeki QR kod kokunun dijital kitapçığını açar.</p><div class="bibo-gift-test-tools"><small>Yalnızca test · Paket hazırlama önizlemesi</small><button type="button" id="biboGiftPrintPreview" class="bibo-member-button">Hediye kartını önizle / yazdır</button><p id="biboGiftPrintStatus" role="status" class="bibo-gift-help"></p></div></section>';
+    const names=giftPrintNames();
+    if(!names.length)return '';
+    const cards=names.map(name=>'<section class="bibo-gift-review-product"><h4>'+name+' · Hediye</h4>'+giftPreviewCard(name,'biboGiftReviewText-'+name,'')+(giftNoteFor(name)?'':'<p class="bibo-gift-help">Kişisel not eklenmedi.</p>')+'</section>').join('');
+    return '<section class="bibo-gift-review" aria-label="Hediye siparişi"><div class="bibo-review-top"><h3>Hediye olarak gönderilecek</h3><button class="bibo-edit-link" type="button" onclick="guestCheckout()">Düzenle</button></div>'+cards+'<p class="bibo-gift-help">Yalnızca seçilen kokular için kart hazırlanır. Hediye paketinde fiyat bulunmaz.</p><div class="bibo-gift-test-tools"><small>Yalnızca test · Paket hazırlama önizlemesi</small><button type="button" id="biboGiftPrintPreview" class="bibo-member-button">Hediye kartlarını önizle / yazdır</button><p id="biboGiftPrintStatus" role="status" class="bibo-gift-help"></p></div></section>';
   }
   function bindGiftReview(){
-    const note=content.querySelector('#biboGiftReviewText');
-    if(note)note.textContent=normalizedGiftNote(draft.giftNote).trim();
+    for(const name of giftPrintNames()){
+      const note=content.querySelector('#biboGiftReviewText-'+name);
+      if(note)note.textContent=giftNoteFor(name);
+    }
     const button=content.querySelector('#biboGiftPrintPreview');
     if(button)button.addEventListener('click',openGiftPrint);
   }
@@ -82,10 +118,10 @@ const giftRuntime='  const giftPrintCss='+JSON.stringify(printCss)+';\n  const g
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" shape-rendering="crispEdges" role="img" aria-label="'+name+' koku portresi QR kodu"><rect width="49" height="49" fill="white"/><path d="'+path+'" fill="#000"/></svg>';
   }
   function giftPrintNames(){
-    return [...new Set(keys().map(i=>products[i].name).filter(n=>Object.prototype.hasOwnProperty.call(giftQrRows,n)))];
+    return draft.giftSelected===true?giftCartNames().filter(name=>Object.prototype.hasOwnProperty.call(draft.giftCards||{},name)):[];
   }
   function giftPrintMarkup(names){
-    return names.map(name=>'<section class="gift-print-page"><article class="gift-print-card" aria-label="'+name+' tek yüzlü hediye kartı"><div class="brand">BİBO</div><p class="message" data-gift-print-note></p><p class="motto">Görünmez, Unutulmaz.</p><div class="gift-qr-panel"><strong>'+name+'</strong><a class="qr" href="'+giftQrOrigin+'/koku-portresi/'+name.toLowerCase()+'" target="_blank" rel="noopener" aria-label="'+name+' dijital kitabını aç">'+giftQrSvg(name)+'</a><p class="scan">Koku portreni keşfet</p></div></article><p class="side-label">'+name+'</p></section>').join('');
+    return names.map(name=>'<section class="gift-print-page"><article class="gift-print-card" aria-label="'+name+' tek yüzlü hediye kartı"><div class="brand">BİBO</div><p class="message" data-gift-print-note="'+name+'"></p><p class="motto">Görünmez, Unutulmaz.</p><div class="gift-qr-panel"><strong>'+name+'</strong><a class="qr" href="'+giftQrOrigin+'/koku-portresi/'+name.toLowerCase()+'" target="_blank" rel="noopener" aria-label="'+name+' dijital kitabını aç">'+giftQrSvg(name)+'</a><p class="scan">Koku portreni keşfet</p></div></article><p class="side-label">'+name+'</p></section>').join('');
   }
   function openGiftPrint(){
     if(draft.giftSelected!==true)return;
@@ -98,10 +134,11 @@ const giftRuntime='  const giftPrintCss='+JSON.stringify(printCss)+';\n  const g
     // Only allowlisted product names and pre-generated QR matrices enter markup.
     // The personal note enters the transient document by textContent only.
     d.open();
-    d.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>BİBO · Hediye kartı baskı önizlemesi</title><style>'+giftPrintCss+'</style></head><body><header><h1>Hediye kartı</h1><p>Test baskısı · 90 × 60 mm · Tek yüz · Her farklı koku için bir kart.</p><p>Alıcının paketine fiyat içeren sipariş özeti koymayın. Fatura ve ödeme bilgileri alıcıya değil, sipariş sahibine yönelik ayrı akışta hazırlanmalıdır.</p><p>A4 veya A3, dikey, gerçek boyut (%100), tek taraflı baskı. Kartlar aynı sayfaya sığdığı kadar dizilir. Tarayıcı üstbilgi ve altbilgilerini kapatın; kartları çerçevelerinden kesebilirsiniz. Önce bir deneme baskısıyla ölçüleri ve QR kodunu kontrol edin. QR kodları şu an test kitapçıklarına gider.</p><button type="button" id="giftPrint">Yazdır / PDF kaydet</button></header><main>'+giftPrintMarkup(names)+'</main></body></html>');
+    d.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>BİBO · Hediye kartı baskı önizlemesi</title><style>'+giftPrintCss+'</style></head><body><header><h1>Hediye kartı</h1><p>Test baskısı · 90 × 60 mm · Tek yüz · Her seçilen hediye kokusu için ayrı kart.</p><p>Alıcının paketine fiyat içeren sipariş özeti koymayın. Fatura ve ödeme bilgileri alıcıya değil, sipariş sahibine yönelik ayrı akışta hazırlanmalıdır.</p><p>A4 veya A3, dikey, gerçek boyut (%100), tek taraflı baskı. Kartlar aynı sayfaya sığdığı kadar dizilir. Tarayıcı üstbilgi ve altbilgilerini kapatın; kartları çerçevelerinden kesebilirsiniz. Önce bir deneme baskısıyla ölçüleri ve QR kodunu kontrol edin. QR kodları şu an test kitapçıklarına gider.</p><button type="button" id="giftPrint">Yazdır / PDF kaydet</button></header><main>'+giftPrintMarkup(names)+'</main></body></html>');
     d.close();
-    const message=normalizedGiftNote(draft.giftNote).replace(/\s+/gu,' ').trim();
     for(const element of d.querySelectorAll('[data-gift-print-note]')){
+      const name=element.getAttribute('data-gift-print-note');
+      const message=giftNoteFor(name).replace(/\s+/gu,' ').trim();
       element.textContent=message;
       if(message.length>125)element.classList.add('long');
       else if(message.length>80)element.classList.add('medium');
@@ -119,10 +156,21 @@ const css=String.raw`
 #modal .bibo-gift-choice small{display:block;font-size:13px;line-height:1.5;color:#625749;font-weight:400}
 #modal .bibo-gift-details{display:grid;gap:8px;margin-top:10px;padding-top:14px;border-top:1px solid var(--checkout-rule,#b7a68b)}
 #modal .bibo-gift-details[hidden]{display:none!important}
+#modal .bibo-gift-prompt{font-size:15px!important;font-weight:650;color:#392e21;margin:0!important}
+#modal .bibo-gift-product{display:grid;gap:8px;min-width:0}
+#modal .bibo-gift-item-label{display:flex;align-items:center;min-height:46px;gap:9px;padding:10px 9px!important;margin:0!important;border:1px solid #b7a68b;border-radius:5px;background:#fffdf7;cursor:pointer;font-size:14px!important;letter-spacing:normal!important;text-transform:none!important;color:#392e21}
+#modal .bibo-gift-item-label input[type="checkbox"]{appearance:auto!important;-webkit-appearance:checkbox!important;flex:none;accent-color:#71562e;width:20px!important;min-width:20px!important;height:20px!important;margin:0!important;padding:0!important}
+#modal .bibo-gift-item-label strong{font-size:14px;letter-spacing:.03em}
+#modal .bibo-gift-item-label span{font-size:11px;color:#6b5944;margin-left:auto;text-align:right;line-height:1.3}
+#modal .bibo-gift-product-details{display:grid;min-width:0;gap:7px;padding-bottom:8px}
+#modal .bibo-gift-product-details[hidden]{display:none!important}
+#modal .bibo-gift-review-product{border-top:1px solid #d9c9b2;margin-top:12px;padding-top:10px}
+#modal .bibo-gift-review-product h4{margin:0 0 6px!important;font-size:14px!important;letter-spacing:.03em;color:#463725}
+
 #modal .bibo-gift-note-label{font-size:14px!important;font-weight:650;letter-spacing:0!important;text-transform:none!important;margin:0!important;color:#392e21}
 #modal .bibo-gift-note-label span{font-weight:400;color:#665844}
-#modal #biboGiftNote{display:block;box-sizing:border-box;width:100%!important;max-width:100%;min-height:88px;resize:vertical;padding:12px!important;background:#fffcf6!important;color:#30291f!important;border:1px solid #a38b68!important;border-radius:5px!important;font:400 16px/1.5 system-ui,sans-serif!important;letter-spacing:normal!important;overflow-wrap:anywhere}
-#modal #biboGiftNote:focus-visible,#modal #biboGiftSelected:focus-visible{outline:2px solid #71562e;outline-offset:3px}
+#modal textarea[id^="biboGiftNote-"]{display:block;box-sizing:border-box;width:100%!important;max-width:100%;min-height:88px;resize:vertical;padding:12px!important;background:#fffcf6!important;color:#30291f!important;border:1px solid #a38b68!important;border-radius:5px!important;font:400 16px/1.5 system-ui,sans-serif!important;letter-spacing:normal!important;overflow-wrap:anywhere}
+#modal textarea[id^="biboGiftNote-"]:focus-visible,#modal #biboGiftSelected:focus-visible{outline:2px solid #71562e;outline-offset:3px}
 #modal .bibo-gift-count{display:block;text-align:right;font-size:12px;font-variant-numeric:tabular-nums;color:#665844}
 #modal .bibo-gift-paper{position:relative;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:150px;margin:3px 0;padding:22px 19px 20px;border:1px solid #ae8d53;border-radius:3px;background:linear-gradient(140deg,#fffdf5,#f5ecdb 60%,#e8d8bb);box-shadow:0 4px 10px #4a351919;text-align:center;overflow-wrap:anywhere;color:#4b3820}
 #modal .bibo-gift-paper:before{content:none}
@@ -167,7 +215,7 @@ function decorateGiftPreview(html,path){
   const formAnchor="    const error=content.querySelector('#biboDeliveryError');";
   once(formAnchor,formAnchor+'\n    bindGift(form);');
   const submitAnchor='      if(!form.reportValidity())return;\n      renderReview();';
-  once(submitAnchor,'      if(!form.reportValidity())return;\n      captureGift(form);\n      renderReview();');
+  once(submitAnchor,'      if(!form.reportValidity())return;\n      if(!captureGift(form))return;\n      renderReview();');
   const reviewAnchor='<p data-review="contact"></p></section><section class="bibo-payment-preview">';
   once(reviewAnchor,'<p data-review="contact"></p></section>\'+giftReviewMarkup()+\'<section class="bibo-payment-preview">');
   // Anchor the final textContent-only rendering, not a dynamic field string.
