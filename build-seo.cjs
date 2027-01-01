@@ -411,6 +411,33 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
       storefront[path]=html.replace(oldFoot,()=>newFoot).replace(oldLogo,()=>newLogo).replace(/<\/html>$/,'<style id="bibo-menu-v79">'+menuCss+'</style></html>');
     }
   }
+  // V80: reclaim vertical space on phones without shrinking text or touch targets.
+  if(support.preview&&!indexing){
+    const compactMobile=String.raw`
+@media(max-width:650px){
+ .bibo-site-header{box-sizing:border-box!important;min-height:78px!important;height:auto!important;padding:4px 4%!important;grid-template-columns:minmax(0,1fr) 80px minmax(0,1fr)!important;gap:4px!important}
+ .bibo-site-header .bibo-brand-logo{width:80px!important;height:70px!important;align-self:center!important;justify-self:center!important}
+ .bibo-site-header .bibo-brand-logo img{width:70px!important;height:70px!important}
+ .bibo-site-header .bibo-menu-trigger,.bibo-site-header .bibo-cart-trigger{min-height:44px!important}
+ body.bibo-home-view #biboWelcome .bibo-welcome-body{padding:18px 19px 22px!important;gap:3px!important;min-height:0!important;height:auto!important}
+ body.bibo-home-view #biboWelcome .bibo-welcome-copy{margin:0!important;min-width:0}
+ body.bibo-home-view #biboWelcome .bibo-welcome-copy h1{margin:10px 0 12px!important}
+ body.bibo-home-view #biboWelcome .bibo-welcome-copy>p{margin:0 0 12px!important;line-height:1.55!important}
+ body.bibo-home-view #biboWelcome .bibo-welcome-actions{margin:0!important}
+ body.bibo-home-view #biboWelcome .bibo-welcome-actions button{min-height:48px!important}
+ body.bibo-home-view #biboWelcome .bibo-cover-products{height:clamp(225px,73vw,350px)!important;min-height:0!important;margin:0!important}
+}
+@media(max-width:360px){
+ .bibo-site-header{min-height:74px!important;grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr)!important}
+ .bibo-site-header .bibo-brand-logo{width:74px!important;height:66px!important}
+ .bibo-site-header .bibo-brand-logo img{width:66px!important;height:66px!important}
+ body.bibo-home-view #biboWelcome .bibo-welcome-body{padding:16px 17px 20px!important}
+}
+`;
+    for(const path of Object.keys(storefront)){
+      if(path.endsWith('.html')&&typeof storefront[path]==='string'&&storefront[path].includes('class="bibo-site-header"'))storefront[path]=storefront[path].replace(/<\/html>$/,'<style id="bibo-mobile-compact-v80">'+compactMobile+'</style></html>');
+    }
+  }
   return storefront;
 }
 if(require.main===module){
