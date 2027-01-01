@@ -367,6 +367,8 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
   const storefront=require('./content-audit.cjs')(require('./performance-pass.cjs')(files));
   // V64: isolated non-indexable test booklet library; not linked or generated in production.
   if(support.preview&&!indexing)require('./portrait-booklets.cjs')(storefront,{source,products,sections,responsive});
+  // V76: customer feedback and real-review preview, isolated from live.
+  if(support.preview&&!indexing)require('./feedback-preview.cjs')(storefront,{products});
   return storefront;
 }
 if(require.main===module){
