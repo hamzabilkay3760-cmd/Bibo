@@ -438,6 +438,8 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
       if(path.endsWith('.html')&&typeof storefront[path]==='string'&&storefront[path].includes('class="bibo-site-header"'))storefront[path]=storefront[path].replace(/<\/html>$/,'<style id="bibo-mobile-compact-v80">'+compactMobile+'</style></html>');
     }
   }
+  // V81: personal fragrance collection — account design preview only.
+  if(support.preview&&!indexing)require('./collection-preview.cjs')(storefront,{products,responsive});
   return storefront;
 }
 if(require.main===module){
