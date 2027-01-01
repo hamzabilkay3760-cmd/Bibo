@@ -288,6 +288,73 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
   const polish=require('./storefront-polish.cjs');
   const checkout=require('./checkout-preview.cjs');
   for(const path of Object.keys(files))if(path.endsWith('.html'))files[path]=paymentReadiness.decorate(faqPage.decorate(supportPage.decorate(checkout(polish(addMeasurement(files[path],path)),info.map(item=>Number(item.price))),path),path),path);
+  // V71: one curated partner per fragrance, preview only. Nothing is added
+  // automatically; the customer can inspect or explicitly add the companion.
+  if(support.preview&&!indexing){
+    const companion={
+      REGALE:{name:"PERLA",why:"Özenli gündüzler ve şık buluşmalar için aromatik-çiçeksi bir eşlikçi."},
+      PERLA:{name:"REGALE",why:"Özenli gündüzler ve şık buluşmalar için ferah-odunsu bir eşlikçi."},
+      POTERE:{name:"AUREA",why:"Özel akşamların sıcak ve etkileyici havasına amber-çiçeksi bir eşlikçi."},
+      AUREA:{name:"POTERE",why:"Özel akşamların sıcak havasına aromatik ve tonkalı bir eşlikçi."},
+      ETERNO:{name:"FIORE",why:"Canlı gündüzlere aydınlık, meyvemsi-çiçeksi bir dokunuş."},
+      FIORE:{name:"ETERNO",why:"Gündelik buluşmalara canlı meyveler ve miskli bir karakter."}
+    };
+    const thumb=(i)=>{
+      const filename=products[i].img.split('/').pop(),spec=responsive?.[filename],v=spec?.variants?.[0];
+      return v?'/assets/responsive/'+v.name:'/'+products[i].img.replace(/^\//,'');
+    };
+    const priceText=i=>Number(info[i].price).toLocaleString('tr-TR')+' TL';
+    const pairedMarkup=(i,cart=false)=>{
+      const entry=companion[names[i]],j=names.indexOf(entry?.name);
+      if(j<0||j===i)throw Error('V71: invalid companion for '+names[i]);
+      const img='<img class="bibo-pair-image" src="'+escape(thumb(j))+'" alt="" width="104" height="114" loading="lazy" decoding="async">';
+      const link='<a class="bibo-pair-link" href="'+urls[j]+'">'+(cart?'İncele':'Kokuyu keşfet')+' <span aria-hidden="true">→</span></a>';
+      const button=cart?'<button type="button" class="bibo-pair-add" onclick="add('+j+');cartOpen()">Sepete ekle</button>':'';
+      return '<aside class="bibo-pair '+(cart?'bibo-pair-cart':'bibo-pair-product')+'" aria-label="'+(cart?'Sepetinize eşlik eden öneri':'Birlikte keşfet')+'"><h3>'+(cart?'Sepetinize eşlik edebilir':'Birlikte keşfet')+'</h3><div class="bibo-pair-body">'+img+'<div class="bibo-pair-copy"><h4>'+escape(names[j])+'</h4><p class="bibo-pair-family">'+escape(intent[j].label)+' · Extrait de Parfum</p><p>'+escape(entry.why)+'</p><strong class="bibo-pair-price">'+escape(priceText(j))+'</strong><div class="bibo-pair-actions">'+link+button+'</div></div></div></aside>';
+    };
+    const crossCss='<style id="bibo-cross-v71">'+`
+      .bibo-pair{box-sizing:border-box;max-width:100%;margin:24px 0;padding:18px;border:1px solid #7a66533b;border-radius:7px;background:#fff9f1b8;color:#30291f}
+      .bibo-pair h3{font-size:clamp(20px,3vw,25px)!important;margin:0 0 14px!important;line-height:1.2!important;letter-spacing:normal!important}
+      .bibo-pair-body{display:grid;grid-template-columns:minmax(82px,116px) minmax(0,1fr);align-items:center;gap:16px}
+      .bibo-pair .bibo-pair-image{display:block;width:100%!important;height:auto!important;max-height:142px!important;object-fit:contain;mix-blend-mode:normal!important;filter:none!important;position:static!important;margin:0!important}
+      .bibo-pair-copy{min-width:0;display:grid;gap:6px}
+      .bibo-pair-copy h4{font-family:Georgia,serif;font-size:24px;font-weight:500;line-height:1.15;margin:0!important;color:#30291f}
+      .bibo-pair .bibo-pair-copy p{font-size:14px!important;line-height:1.5!important;margin:0!important;color:#554b3d;overflow-wrap:break-word}
+      .bibo-pair .bibo-pair-family{font-weight:600}
+      .bibo-pair-price{font-size:16px;font-weight:700;color:#30291f}
+      .bibo-pair-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:2px}
+      .bibo-pair .bibo-pair-link,.bibo-pair .bibo-pair-add{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px!important;min-width:44px;padding:8px 12px;border-radius:4px;border:1px solid #735c3c;box-sizing:border-box;font-size:13px!important;font-weight:650!important;line-height:1.3!important;text-decoration:none!important;color:#493722!important;background:transparent!important;cursor:pointer}
+      .bibo-pair .bibo-pair-add{background:#493722!important;color:#fff8e8!important}
+      .bibo-pair .bibo-pair-link:focus-visible,.bibo-pair .bibo-pair-add:focus-visible{outline:2px solid #735c3c;outline-offset:3px}
+      #modal .bibo-pair-cart{margin:16px 0 0;padding:14px;background:#fff8edb8;border-color:#7a66534d}
+      #modal .bibo-pair-cart .bibo-pair-body{grid-template-columns:minmax(72px,95px) minmax(0,1fr);gap:12px}
+      #modal .bibo-pair-cart h3{font-size:18px!important;margin-bottom:10px!important}
+      #modal .bibo-pair-cart h4{font-size:21px}
+      @media(max-width:650px){.bibo-pair{padding:13px;margin:18px 0}.bibo-pair-body{grid-template-columns:minmax(72px,94px) minmax(0,1fr);gap:11px}.bibo-pair-copy h4{font-size:22px}.bibo-pair .bibo-pair-copy p{font-size:14px!important}.bibo-pair .bibo-pair-link,.bibo-pair .bibo-pair-add{padding:8px 10px}.bibo-pair-actions{gap:6px}}
+      @media(prefers-reduced-motion:reduce){.bibo-pair *{animation:none!important;transition:none!important}}
+    `+'</style>';
+    const cartCards=names.map((_,i)=>pairedMarkup(i,true));
+    // Precompute safe markup once and insert only after the existing cart's
+    // checkout controls. One distinct item gets one suggestion; multiple
+    // items get none, including immediately after the companion is added.
+    const runtimeStart="function checkoutRuntime(prices){\n  'use strict';";
+    const runtimeEnd='<small>Üyelik zorunlu değildir.</small></div></div></div></div>';
+    for(const path of Object.keys(files)){
+      if(!path.endsWith('.html'))continue;
+      let h=files[path];
+      if(!h.includes(runtimeStart))continue;
+      if(!h.includes(runtimeEnd))throw Error('V71 cart insertion anchor changed '+path);
+      const runtimeDefinition=runtimeStart+'\n  const biboPairCards='+JSON.stringify(cartCards).replace(/</g,'\\u003c')+';\n  function biboPairCart(list){return Array.isArray(list)&&list.length===1&&/^[0-5]$/.test(String(list[0]))?biboPairCards[Number(list[0])]:"";}';
+      h=h.replace(runtimeStart,()=>runtimeDefinition).replace(runtimeEnd,()=>'<small>Üyelik zorunlu değildir.</small></div></div></div>\'+biboPairCart(list)+\'</div>');
+      h=h.replace(/<\/html>$/,crossCss+'</html>');
+      files[path]=h;
+    }
+    for(let i=0;i<names.length;i++){
+      const path='parfum/'+names[i].toLowerCase()+'.html',h=files[path],anchor=/<section class="guide-section bibo-about-product">[\s\S]*?<\/section>/;
+      if(!anchor.test(h))throw Error('V71 missing product info '+names[i]);
+      files[path]=h.replace(anchor,section=>section+pairedMarkup(i,false));
+    }
+  }
   files['robots.txt']=indexing?'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n':'User-agent: *\nDisallow: /\n';
   files['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[origin+'/',...info.map(x=>x.url),...categories.map(c=>origin+'/'+c.slug),...guidePaths.map(p=>origin+p),origin+'/iletisim',origin+'/sss',...paymentReadiness.paths.map(p=>origin+p)].map(u=>'  <url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>\n';
   // V49: machine-readable draft only on non-indexable preview builds; never a submitted feed.
