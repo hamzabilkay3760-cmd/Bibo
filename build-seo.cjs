@@ -371,6 +371,46 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
   if(support.preview&&!indexing)require('./portrait-booklets.cjs')(storefront,{source,products,sections,responsive});
   // V76: customer feedback and real-review preview, isolated from live.
   if(support.preview&&!indexing)require('./feedback-preview.cjs')(storefront,{products});
+  // V79: compact, scrollable mobile drawer footer and frame-free original mark.
+  if(support.preview&&!indexing){
+    const menuCss=String.raw`
+#biboMenuPanel{box-sizing:border-box!important;min-height:0;overscroll-behavior:contain;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch}
+#biboMenuPanel.is-open{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0}
+#biboMenuPanel .bibo-menu-head{flex:0 0 auto;min-width:0;padding:0 0 14px!important}
+#biboMenuPanel .bibo-menu-logo{position:relative;display:block;flex:0 0 auto;width:88px!important;height:88px!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;isolation:auto}
+#biboMenuPanel .bibo-menu-logo img{display:block;width:100%!important;height:100%!important;object-fit:contain;background:transparent!important;border:0!important;box-shadow:none!important;mix-blend-mode:screen!important;filter:none!important}
+@supports (mask-mode:luminance) and (mask-image:url("/assets/bibo-logo.webp")){
+ #biboMenuPanel .bibo-menu-logo img{opacity:0!important}
+ #biboMenuPanel .bibo-menu-logo::before,#biboMenuPanel .bibo-menu-logo::after{content:"";position:absolute;inset:0;pointer-events:none;mask-image:url("/assets/bibo-logo.webp");mask-mode:luminance;mask-size:contain;mask-position:center;mask-repeat:no-repeat}
+ #biboMenuPanel .bibo-menu-logo::before{background:#e0b45e}
+ #biboMenuPanel .bibo-menu-logo::after{background:linear-gradient(135deg,#e5b863 0%,#ffe3a2 29%,#d6a652 55%,#ffe5a9 75%,#c68f3d 100%)}
+}
+#biboMenuPanel .bibo-menu-links{flex:0 0 auto;align-self:stretch!important;margin:0!important;min-width:0;width:100%!important}
+#biboMenuPanel .bibo-menu-foot{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:flex-start!important;flex:0 0 auto;gap:5px!important;width:100%;min-width:0;margin-top:auto!important;padding:18px 0 0!important;text-align:left;font-size:12px!important}
+#biboMenuPanel .bibo-menu-foot .bibo-menu-slogan{font-weight:650;font-size:12px!important;line-height:1.45!important;letter-spacing:.085em;color:#e0c9a9;overflow-wrap:anywhere}
+#biboMenuPanel .bibo-menu-foot .bibo-menu-descriptor{font-size:11px!important;line-height:1.45!important;letter-spacing:.075em;color:#cbb89e;overflow-wrap:anywhere}
+#biboMenuPanel .bibo-menu-foot .bibo-consent-settings{display:inline-flex!important;align-items:center;align-self:flex-start;justify-content:flex-start;min-height:44px!important;line-height:1.4!important;padding:0!important;margin:0!important;background:none!important;border:0!important;text-decoration:underline;text-underline-offset:4px;color:#e0c9a9!important;font-size:12px!important;font-weight:500;text-transform:none!important;letter-spacing:0!important;white-space:normal}
+@media(max-width:650px){
+ #biboMenuPanel{top:0!important;bottom:auto!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;padding:14px 22px calc(12px + env(safe-area-inset-bottom,0px))!important}
+ #biboMenuPanel .bibo-menu-logo{width:76px!important;height:76px!important}
+ #biboMenuPanel .bibo-menu-head{padding-bottom:10px!important}
+ #biboMenuPanel .bibo-menu-links button{min-height:50px!important;padding:12px 0!important}
+ #biboMenuPanel .bibo-menu-links button span{font-size:clamp(21px,5.8vw,26px)!important;line-height:1.2!important;overflow-wrap:anywhere}
+ #biboMenuPanel .bibo-menu-foot{padding-top:14px!important;gap:4px!important}
+}
+@media(max-width:360px){#biboMenuPanel{padding-left:18px!important;padding-right:18px!important}#biboMenuPanel .bibo-menu-links button{padding:10px 0!important}}
+`;
+    const oldFoot='<div class="bibo-menu-foot"><button class="bibo-consent-settings" type="button" onclick="biboMenuClose();biboMeasure.open()">Çerez tercihleri</button><span>Görünmez. Unutulmaz.</span><span>Extrait de Parfum · 50 ml</span></div>';
+    const newFoot='<div class="bibo-menu-foot"><span class="bibo-menu-slogan">Görünmez, Unutulmaz.</span><span class="bibo-menu-descriptor">Extrait de Parfum · 50 ml</span><button class="bibo-consent-settings" type="button" onclick="biboMenuClose();biboMeasure.open()">Çerez tercihleri</button></div>';
+    const oldLogo='<span class="bibo-menu-logo"><img src="/assets/bibo-logo.webp" alt="BİBO"></span>';
+    const newLogo='<span class="bibo-menu-logo" role="img" aria-label="BİBO"><img src="/assets/bibo-logo.webp" alt=""></span>';
+    for(const path of Object.keys(storefront)){
+      if(!path.endsWith('.html')||!storefront[path].includes('id="biboMenuPanel"'))continue;
+      const html=storefront[path];
+      if(!html.includes(oldFoot)||!html.includes(oldLogo))throw Error('V79 menu anchor changed: '+path);
+      storefront[path]=html.replace(oldFoot,()=>newFoot).replace(oldLogo,()=>newLogo).replace(/<\/html>$/,'<style id="bibo-menu-v79">'+menuCss+'</style></html>');
+    }
+  }
   return storefront;
 }
 if(require.main===module){
