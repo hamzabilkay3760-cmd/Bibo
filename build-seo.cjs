@@ -442,6 +442,8 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
   if(support.preview&&!indexing)require('./collection-preview.cjs')(storefront,{products,responsive});
   // V82: regional, separately priced fragrance visit request; test preview only.
   if(support.preview&&!indexing)require('./visit-preview.cjs')(storefront,{origin,support});
+  // V85: two separately priced discovery set SKUs, canonical six perfumes unchanged.
+  if(support.preview&&!indexing)require('./discovery-preview.cjs')(storefront,{origin});
   return storefront;
 }
 if(require.main===module){
