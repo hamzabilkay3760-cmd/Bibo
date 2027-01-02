@@ -440,6 +440,8 @@ function generateBiboSEO(source, origin, indexing=false, responsive={}, measurem
   }
   // V81: personal fragrance collection — account design preview only.
   if(support.preview&&!indexing)require('./collection-preview.cjs')(storefront,{products,responsive});
+  // V82: regional, separately priced fragrance visit request; test preview only.
+  if(support.preview&&!indexing)require('./visit-preview.cjs')(storefront,{origin,support});
   return storefront;
 }
 if(require.main===module){
